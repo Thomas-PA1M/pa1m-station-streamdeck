@@ -22,6 +22,8 @@
         <option value="mode">Mode kiezen</option>
         <option value="mute">Mute aan/uit</option>
         <option value="diversity">Diversity aan/uit</option>
+        <option value="rxant">RX-antenne kiezen</option>
+        <option value="txant">TX-antenne kiezen</option>
         <option value="nb">NB aan/uit</option>
         <option value="nr">NR aan/uit</option>
         <option value="anf">ANF aan/uit</option>
@@ -51,6 +53,8 @@
     <input id="naam" type="text" placeholder="bijv. Buitenpost"></div>
   <div class="rij" id="moderij"><label for="mode">Mode</label>
     <select id="mode"><option value="">(mode laten staan)</option><option>CW</option><option>USB</option><option>LSB</option><option>DIGU</option><option>DIGL</option><option>RTTY</option><option>AM</option><option>SAM</option><option>FM</option></select></div>
+  <div class="rij" id="antrij"><label for="ant">Antenne</label>
+    <select id="ant"><option>ANT1</option><option>ANT2</option><option>RX_A</option><option>RX_B</option><option>XVTA</option><option>XVTB</option></select></div>
   <div class="rij" id="agcrij"><label for="agc">AGC</label>
     <select id="agc"><option value="off">Off</option><option value="slow">Slow</option><option value="med">Med</option><option value="fast">Fast</option></select></div>
   <div class="rij" id="ptyperij"><label for="ptype">Soort profiel</label>
@@ -59,7 +63,7 @@
     <input id="profiel" type="text" list="profielen" placeholder="bijv. AM"><datalist id="profielen"></datalist></div>
   <div class="rij"><label for="flex">FlexRadio</label>
     <input id="flex" type="text" placeholder="192.168.178.210"></div>
-  <p class="uitleg">Het adres van de Flex geldt voor alle Flex-knoppen.<br>
+  <p class="uitleg">RX/TX-antenne: de knop wordt grijs als de Flex die poort niet aanbiedt.<br>Het adres van de Flex geldt voor alle Flex-knoppen.<br>
     De plugin zendt nooit zelf: hij kiest alleen instellingen van een slice.</p>
 <script>
 let ws, uuid, inst = {}, globaal = {}, lijsten = {};
@@ -91,7 +95,9 @@ function zicht() {
     toonRij("slicerij", RADIO.indexOf(f) === -1);
     toonRij("moderij", f === "mode" || f === "afstemmen");
     toonRij("khzrij", f === "afstemmen");
-    toonRij("naamrij", f === "afstemmen");
+    toonRij("naamrij", f === "afstemmen" || f === "rxant" || f === "txant");
+    toonRij("antrij", f === "rxant" || f === "txant");
+    $("naam").placeholder = f === "afstemmen" ? "bijv. Buitenpost" : "bijv. Beverage";
     toonRij("agcrij", f === "agc");
     toonRij("ptyperij", f === "profiel");
     toonRij("profielrij", f === "profiel");
@@ -104,17 +110,18 @@ function toon() {
     $("khz").value = inst.khz || "";
     $("naam").value = inst.naam || "";
     $("agc").value = inst.agc || "fast";
+    $("ant").value = inst.ant || "ANT1";
     $("ptype").value = inst.ptype || "global";
     $("profiel").value = inst.profiel || "";
     zicht();
 }
 function bewaar() {
-    ["functie", "slice", "mode", "agc", "ptype"].forEach(id => inst[id] = $(id).value);
+    ["functie", "slice", "mode", "agc", "ptype", "ant"].forEach(id => inst[id] = $(id).value);
     ["khz", "naam", "profiel"].forEach(id => inst[id] = $(id).value.trim());
     zicht();
     ws.send(JSON.stringify({ event: "setSettings", context: uuid, payload: inst }));
 }
-["functie", "slice", "mode", "khz", "naam", "agc", "ptype", "profiel"].forEach(id => $(id).addEventListener("change", bewaar));
+["functie", "slice", "mode", "khz", "naam", "agc", "ptype", "profiel", "ant"].forEach(id => $(id).addEventListener("change", bewaar));
 $("flex").addEventListener("change", () => {
     globaal.flex = $("flex").value.trim();
     ws.send(JSON.stringify({ event: "setGlobalSettings", context: uuid, payload: globaal }));

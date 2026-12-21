@@ -1,6 +1,6 @@
 # PA1M Station - Stream Deck-plugin
 
-Broncode van de plugin "PA1M Station" (versie 1.4.1).
+Broncode van de plugin "PA1M Station" (versie 1.5).
 
 ## Inhoud
 - `src/plugin.js`  hoofdprogramma: verbinding met de Stream Deck, Antenna Manager-knoppen, tekenen

@@ -1,6 +1,6 @@
 {
   "name": "pa1m-station",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "description": "Stream Deck-plugin PA1M Station",
   "main": "index.js",
   "scripts": {

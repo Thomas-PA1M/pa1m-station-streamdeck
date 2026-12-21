@@ -3885,6 +3885,8 @@ var SLICEVELD = [
   "in_use",
   "rxant",
   "txant",
+  "ant_list",
+  "tx_ant_list",
   "nb",
   "nr",
   "anf",
@@ -4193,6 +4195,16 @@ function flexTekst(flex2, inst) {
       return { t: "Slice " + L + "\nLock", s: sl.lock === "1" ? "bezet" : "uit" };
     case "ritwis":
       return { t: "Slice " + L + "\nRIT/XIT\nwissen", s: sl.rit_on === "1" || sl.xit_on === "1" || Number(sl.rit_freq || 0) || Number(sl.xit_freq || 0) ? "aan" : "uit" };
+    case "rxant":
+    case "txant": {
+      const a = String(inst.ant || "ANT1").toUpperCase();
+      const lijst = String((f === "rxant" ? sl.ant_list : sl.tx_ant_list) || "");
+      const kan = !lijst || lijst.split(",").indexOf(a) !== -1;
+      return {
+        t: "Slice " + L + "\n" + (f === "rxant" ? "RX " : "TX ") + (inst.naam ? String(inst.naam) : a),
+        s: !kan ? "nvt" : sl[f] === a ? "aan" : "uit"
+      };
+    }
     case "afstemmen": {
       const khz = Number(String(inst.khz || "").replace(",", "."));
       if (!khz) return { t: "Slice " + L + "\nkHz?", s: "fout" };
@@ -4232,6 +4244,13 @@ function flexDruk(flex2, inst) {
       return flex2.stuur("slice set " + i + " diversity=" + (sl.diversity === "1" ? 0 : 1));
     case "mode":
       return flex2.stuur("slice set " + i + " mode=" + String(inst.mode || "CW").toUpperCase());
+    case "rxant":
+    case "txant": {
+      const a = String(inst.ant || "ANT1").toUpperCase();
+      const lijst = String((f === "rxant" ? sl.ant_list : sl.tx_ant_list) || "");
+      if (lijst && lijst.split(",").indexOf(a) === -1) return false;
+      return flex2.stuur("slice set " + i + " " + f + "=" + a);
+    }
     case "agc":
       return flex2.stuur("slice set " + i + " agc_mode=" + String(inst.agc || "fast").toLowerCase());
     case "lock":

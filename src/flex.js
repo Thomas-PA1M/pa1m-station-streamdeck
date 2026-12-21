@@ -7,7 +7,7 @@ import { Socket } from "node:net";
 
 export const STANDAARD_FLEX = "192.168.178.210";
 
-const SLICEVELD = ["RF_frequency", "mode", "tx", "active", "audio_mute", "diversity", "in_use", "rxant", "txant",
+const SLICEVELD = ["RF_frequency", "mode", "tx", "active", "audio_mute", "diversity", "in_use", "rxant", "txant", "ant_list", "tx_ant_list",
     "nb", "nr", "anf", "apf", "wnb", "squelch", "agc_mode", "rit_on", "rit_freq", "xit_on", "xit_freq", "lock"];
 
 function kv(tekst, doel) {
@@ -256,6 +256,14 @@ export function flexTekst(flex, inst) {
         }
         case "lock":    return { t: "Slice " + L + "\nLock", s: sl.lock === "1" ? "bezet" : "uit" };
         case "ritwis":  return { t: "Slice " + L + "\nRIT/XIT\nwissen", s: (sl.rit_on === "1" || sl.xit_on === "1" || Number(sl.rit_freq || 0) || Number(sl.xit_freq || 0)) ? "aan" : "uit" };
+        case "rxant":
+        case "txant": {
+            const a = String(inst.ant || "ANT1").toUpperCase();
+            const lijst = String((f === "rxant" ? sl.ant_list : sl.tx_ant_list) || "");
+            const kan = !lijst || lijst.split(",").indexOf(a) !== -1;
+            return { t: "Slice " + L + "\n" + (f === "rxant" ? "RX " : "TX ") + (inst.naam ? String(inst.naam) : a),
+                     s: !kan ? "nvt" : sl[f] === a ? "aan" : "uit" };
+        }
         case "afstemmen": {
             const khz = Number(String(inst.khz || "").replace(",", "."));
             if (!khz) return { t: "Slice " + L + "\nkHz?", s: "fout" };
@@ -289,6 +297,13 @@ export function flexDruk(flex, inst) {
         case "mute":      return flex.stuur("slice set " + i + " audio_mute=" + (sl.audio_mute === "1" ? 0 : 1));
         case "diversity": return flex.stuur("slice set " + i + " diversity=" + (sl.diversity === "1" ? 0 : 1));
         case "mode":      return flex.stuur("slice set " + i + " mode=" + String(inst.mode || "CW").toUpperCase());
+        case "rxant":
+        case "txant": {
+            const a = String(inst.ant || "ANT1").toUpperCase();
+            const lijst = String((f === "rxant" ? sl.ant_list : sl.tx_ant_list) || "");
+            if (lijst && lijst.split(",").indexOf(a) === -1) return false;     // poort bestaat niet op deze Flex
+            return flex.stuur("slice set " + i + " " + f + "=" + a);
+        }
         case "agc":       return flex.stuur("slice set " + i + " agc_mode=" + String(inst.agc || "fast").toLowerCase());
         case "lock":      return flex.stuur("slice " + (sl.lock === "1" ? "unlock " : "lock ") + i);
         case "ritwis":    return flex.stuur("slice set " + i + " rit_on=0 rit_freq=0 xit_on=0 xit_freq=0");

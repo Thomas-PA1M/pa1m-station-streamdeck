@@ -13,7 +13,7 @@ Developed and used at PA1M with a FLEX-6600 and a Stream Deck XL. The settings s
 
 Per key you choose a slice and a function:
 
-- **Slice**: show frequency (press = make it the active slice), preset frequency with mode and name (for example 1224 kHz AM), TX slice, active slice, mute, mode, diversity.
+- **Slice**: show frequency (press = make it the active slice), preset frequency with mode and name (for example 1224 kHz AM), TX slice, active slice, mute, mode, diversity, RX antenna and TX antenna (ANT1, ANT2, RX_A, RX_B, XVTA; with an optional name such as "Beverage").
 - **Receive**: NB, NR, ANF, APF, WNB, squelch, AGC mode, RIT, XIT, clear RIT/XIT, lock.
 - **Transmit**: MON, PROC, VOX, CW break-in. The plugin never keys the transmitter: there is no MOX or TUNE.
 - **Amplifier**: PGXL operate/standby (grey = standby, green = operate, red = fault).
