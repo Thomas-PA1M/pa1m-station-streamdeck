@@ -27,7 +27,7 @@ Any address of the Antenna Manager's `/am/...` endpoint, for example `/R1/3` (ra
 
 ## Installation
 
-1. Download `PA1M_Station.streamDeckPlugin` from the [latest release](../../releases/latest) and double-click it.
+1. Download the `.streamDeckPlugin` file from the [latest release](../../releases/latest) and double-click it.
 2. Optional: download `PA1M-Station.streamDeckProfile` and double-click it, for a ready-made layout with a menu and pages for antennas, Flex, filters and transmit, and medium wave.
 3. Set the addresses in the settings of one key; they apply to all keys:
    - Antenna Manager button: Node-RED address (default `http://192.168.178.234:1880`)
@@ -51,7 +51,12 @@ The plugin writes a log `pa1m-station.log` in its folder (`%APPDATA%\Elgato\Stre
 
 ## Documentation
 
-The Stream Deck is described in the manuals of the Antenna Manager (Dutch): chapter 5.2 of the [user manual](https://github.com/Thomas-PA1M/antenna-manager/blob/main/docs/Antenna-Manager-Gebruikershandleiding-v3.0.pdf) and chapter 9.1 of the [technical manual](https://github.com/Thomas-PA1M/antenna-manager/blob/main/docs/Antenna-Manager-Technische-Handleiding-v3.0.pdf).
+Manuals in Dutch, as Word and PDF, in [`docs/`](docs):
+
+- [User manual](docs/PA1M-Station-StreamDeck-Plugin-Gebruikershandleiding-v1.5.1.pdf) – installing, every function of the Flex button and the Antenna Manager button, colours, the profile, troubleshooting.
+- [Technical manual](docs/PA1M-Station-StreamDeck-Plugin-Technische-Handleiding-v1.5.1.pdf) – how the plugin talks to the Stream Deck, Node-RED and the FlexRadio, commands per function, log, building and testing.
+
+The Antenna Manager side is described in chapter 5.2 of its [user manual](https://github.com/Thomas-PA1M/antenna-manager/blob/main/docs/Antenna-Manager-Gebruikershandleiding-v3.0.pdf) and chapter 9.1 of its [technical manual](https://github.com/Thomas-PA1M/antenna-manager/blob/main/docs/Antenna-Manager-Technische-Handleiding-v3.0.pdf).
 
 ## License
 

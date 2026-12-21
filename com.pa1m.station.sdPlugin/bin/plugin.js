@@ -4120,6 +4120,10 @@ var Flex = class {
       for (const k of Object.keys(d)) if (SLICEVELD.indexOf(k) !== -1) this.slices[m[1]][k] = d[k];
     } else if ((m = /^slice (lock|unlock) (\d+)/.exec(cmd)) && this.slices[m[2]]) {
       this.slices[m[2]].lock = m[1] === "lock" ? "1" : "0";
+    } else if (m = /^cw break_in ([01])/.exec(cmd)) {
+      this.tx.break_in = m[1];
+    } else if (m = /^profile (global|tx|mic) load "(.*)"$/.exec(cmd)) {
+      this.profielen[m[1]].current = m[2];
     } else if (m = /^transmit set (.*)$/.exec(cmd)) {
       kv(m[1], this.tx);
     } else if ((m = /^amplifier set (\S+) (.*)$/.exec(cmd)) && this.amp && this.amp.handle === m[1]) {
