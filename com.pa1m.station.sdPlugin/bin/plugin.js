@@ -3936,6 +3936,10 @@ var Flex = class {
     this.amp = null;
     this.profielen = { global: { list: [], current: "" }, tx: { list: [], current: "" }, mic: { list: [], current: "" } };
     this.timer = null;
+    this.waakhond = null;
+    this.laatsteData = 0;
+    this.logF = {};
+    this.open = {};
   }
   zetAdres(a) {
     a = String(a || "").trim().replace(/^https?:\/\//i, "").replace(/[:/].*$/, "") || STANDAARD_FLEX;
@@ -3961,7 +3965,23 @@ var Flex = class {
       this.slices = {};
       this.tx = {};
       this.amp = null;
+      this.laatsteData = Date.now();
+      this.logF = {};
+      this.open = {};
       this.log("Flex verbonden", this.host);
+      clearInterval(this.waakhond);
+      this.waakhond = setInterval(() => {
+        if (this.sock !== sock) {
+          clearInterval(this.waakhond);
+          return;
+        }
+        if (Date.now() - this.laatsteData > 2e4) {
+          this.log("Flex stil, opnieuw verbinden");
+          this.opnieuw();
+          return;
+        }
+        this.stuur("ping");
+      }, 5e3);
       [
         "sub slice all",
         "sub tx all",
@@ -3974,6 +3994,8 @@ var Flex = class {
       this.opWijziging();
     });
     sock.on("data", (d) => {
+      if (this.sock !== sock) return;
+      this.laatsteData = Date.now();
       this.buf += d;
       let i;
       while ((i = this.buf.indexOf("\n")) >= 0) {
@@ -3987,6 +4009,8 @@ var Flex = class {
     sock.on("error", (e) => this.log("Flex fout:", e.message));
     sock.on("close", () => {
       if (this.sock !== sock) return;
+      clearInterval(this.waakhond);
+      this.log("Flex verbinding gesloten");
       this.sock = null;
       this.verbonden = false;
       this.slices = {};
@@ -3997,8 +4021,14 @@ var Flex = class {
     });
     sock.connect(4992, this.host);
   }
+  // verbinding verbreken en direct opnieuw opbouwen (verse status)
+  opnieuw() {
+    this.stop();
+    if (this.wil) this.start();
+  }
   stop() {
     clearTimeout(this.timer);
+    clearInterval(this.waakhond);
     const s = this.sock;
     this.sock = null;
     this.verbonden = false;
@@ -4007,6 +4037,7 @@ var Flex = class {
   }
   stuur(cmd) {
     if (!this.sock || !this.verbonden) return false;
+    if (cmd !== "ping") this.open[this.seq] = cmd;
     this.sock.write("C" + this.seq++ + "|" + cmd + "\n");
     return true;
   }
@@ -4014,7 +4045,11 @@ var Flex = class {
     line = line.replace(/\r$/, "");
     if (line[0] === "R") {
       const m = /^R(\d+)\|([0-9A-Fa-f]+)\|?(.*)$/.exec(line);
-      if (m && parseInt(m[2], 16) !== 0) this.log("Flex weigert opdracht", m[1], m[2], m[3]);
+      if (!m) return;
+      const cmd = this.open[m[1]];
+      delete this.open[m[1]];
+      if (parseInt(m[2], 16) !== 0) this.log("Flex weigert opdracht", m[1], m[2], m[3]);
+      else if (cmd) this.eigen(cmd);
       return;
     }
     if (line[0] !== "S") return;
@@ -4061,7 +4096,33 @@ var Flex = class {
       if (k === "index_letter") sl.letter = v;
       else if (SLICEVELD.indexOf(k) !== -1) sl[k] = v;
     });
+    if (sl.RF_frequency && this.logF[r[1]] !== sl.RF_frequency && !this.logT) {
+      this.logF[r[1]] = sl.RF_frequency;
+      this.log("slice", r[1], sl.letter, sl.RF_frequency, sl.mode || "");
+      this.logT = setTimeout(() => {
+        this.logT = null;
+      }, 1e3);
+    }
     if (sl.in_use === "0") delete this.slices[r[1]];
+    this.opWijziging();
+  }
+  // De Flex stuurt geen statusmelding terug naar de client die de wijziging zelf deed.
+  // Na een geslaagde eigen opdracht passen we de status daarom zelf aan.
+  eigen(cmd) {
+    let m;
+    if ((m = /^slice tune (\d+) ([\d.]+)/.exec(cmd)) && this.slices[m[1]]) {
+      this.slices[m[1]].RF_frequency = Number(m[2]).toFixed(6);
+    } else if ((m = /^slice set (\d+) (.*)$/.exec(cmd)) && this.slices[m[1]]) {
+      const d = {};
+      kv(m[2], d);
+      for (const k of Object.keys(d)) if (SLICEVELD.indexOf(k) !== -1) this.slices[m[1]][k] = d[k];
+    } else if ((m = /^slice (lock|unlock) (\d+)/.exec(cmd)) && this.slices[m[2]]) {
+      this.slices[m[2]].lock = m[1] === "lock" ? "1" : "0";
+    } else if (m = /^transmit set (.*)$/.exec(cmd)) {
+      kv(m[1], this.tx);
+    } else if ((m = /^amplifier set (\S+) (.*)$/.exec(cmd)) && this.amp && this.amp.handle === m[1]) {
+      kv(m[2], this.amp);
+    } else return;
     this.opWijziging();
   }
   // slice zoeken op letter (A, B, ...)
