@@ -44,6 +44,7 @@ The defaults are the addresses at PA1M.
 | `com.pa1m.station.sdPlugin/` | The plugin itself: manifest, settings screens (`pi.html`, `pi_flex.html`), icons, and the built `bin/plugin.js` |
 | `harness*.mjs`, `fakeflex*.mjs` | Tests with a simulated Stream Deck and FlexRadio |
 | `profile/` | Example Stream Deck profile |
+| `aethersdr/` | Python scripts for the AetherSDR page of the profile (Kiwi receivers, mute), see its README |
 
 `LEESMIJ.md` (Dutch) explains how to build the plugin: `npm install`, then bundle `src/plugin.js` with esbuild into `com.pa1m.station.sdPlugin/bin/plugin.js`, and zip the `com.pa1m.station.sdPlugin` folder as `PA1M_Station.streamDeckPlugin`.
 
