@@ -2,7 +2,7 @@
   "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
   "UUID": "com.pa1m.station",
   "Name": "PA1M Station",
-  "Version": "1.5.1.0",
+  "Version": "1.7.1.0",
   "Author": "PA1M",
   "Description": "Knoppen voor de Antenna Manager (Node-RED) en de FlexRadio van PA1M, met kleur per stand.",
   "Category": "PA1M Station",
@@ -48,7 +48,7 @@
       "Name": "Flex-knop",
       "UUID": "com.pa1m.station.flex",
       "Icon": "imgs/actie",
-      "Tooltip": "FlexRadio: slice (frequentie, TX, mode, NB, NR, AGC, RIT, ...), zendfuncties, PGXL en profielen",
+      "Tooltip": "FlexRadio: slices, band, filters, audio, CW, fonie, zenden, eindtrap, profielen en geheugens",
       "PropertyInspectorPath": "pi_flex.html",
       "Controllers": [
         "Keypad"

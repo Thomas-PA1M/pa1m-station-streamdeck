@@ -1,14 +1,19 @@
 // Verbinding met de FlexRadio (SmartSDR API, TCP 4992).
 // Volgt de slices live ("sub slice all") en stuurt "slice set"-opdrachten.
-// Er wordt NOOIT gezonden of getuned vanuit de plugin: alleen instellingen
-// van een slice (TX-slice kiezen, mute, actief, diversity, mode).
+// Zenden (MOX, TUNE, ATU, CW-tekst) kan alleen als "Zendknoppen toestaan" aan staat
+// (globale instelling, standaard uit). MOX en TUNE stoppen vanzelf na een ingestelde tijd.
 
 import { Socket } from "node:net";
+import { tekst17, druk17, EIGENVELD } from "./functies.js";
 
 export const STANDAARD_FLEX = "192.168.178.210";
 
 const SLICEVELD = ["RF_frequency", "mode", "tx", "active", "audio_mute", "diversity", "in_use", "rxant", "txant", "ant_list", "tx_ant_list",
-    "nb", "nr", "anf", "apf", "wnb", "squelch", "agc_mode", "rit_on", "rit_freq", "xit_on", "xit_freq", "lock"];
+    "nb", "nr", "anf", "apf", "wnb", "squelch", "agc_mode", "rit_on", "rit_freq", "xit_on", "xit_freq", "lock",
+    // sinds 1.7
+    "pan", "client_handle", "filter_lo", "filter_hi", "step", "step_list", "audio_level", "audio_pan", "agc_threshold", "nb_level", "nr_level",
+    "anf_level", "apf_level", "wnb_level", "squelch_level", "nrl", "nrl_level", "nrs", "nrs_level", "nrf", "rnn", "anfl", "anfl_level", "anft",
+    "lms_nr_level", "lms_anf_level", "speex_nr_level", "esc", "esc_gain", "esc_phase_shift", "dax", "record", "play", "digu_offset", "digl_offset"];
 
 function kv(tekst, doel) {
     String(tekst).split(" ").forEach(x => { const i = x.indexOf("="); if (i > 0) doel[x.slice(0, i)] = x.slice(i + 1); });
@@ -41,6 +46,24 @@ export class Flex {
         this.laatsteData = 0;
         this.logF = {};         // laatste gelogde frequentie per slice
         this.open = {};         // volgnummer -> eigen opdracht die nog op antwoord wacht
+        this.zenden = false;    // globale instelling: mogen de zendknoppen zenden?
+        this.eigenTx = null;    // door ons aangezet: { soort: "mox" | "tune", tot: tijdstip }
+        this.stopT = null;
+        this.verversT = [];
+        this.leeg();
+    }
+
+    // alles wat bij een nieuwe verbinding opnieuw van de radio komt
+    leeg() {
+        this.slices = {}; this.tx = {}; this.amp = null;
+        this.radio = {};        // lijnuitgang, hoofdtelefoon, full duplex, binaural, auto_save
+        this.scherpte = {};     // filterscherpte: voice, cw, digital
+        this.atu = {}; this.apd = {}; this.interlock = {};
+        this.pans = {};         // panadapters: id -> { rfgain, rfgainbereik }
+        this.geheugens = {};    // geheugens in de radio: index -> { name, freq, mode }
+        this.clients = {};      // GUI-programma's: handle -> { client_id, local_ptt, program }
+        this.gebonden = "";
+        this.antwoord = {};     // volgnummer -> functie(code, tekst)
     }
 
     zetAdres(a) {
@@ -54,7 +77,8 @@ export class Flex {
     nodig(ja) {
         this.wil = ja;
         if (ja && !this.sock) this.start();
-        if (!ja) this.stop();
+        // tijdens zenden blijft de verbinding open, anders kunnen we de zender niet meer uitzetten
+        if (!ja && !this.eigenTx) this.stop();
     }
 
     start() {
@@ -64,7 +88,7 @@ export class Flex {
         sock.setEncoding("utf8");
         sock.setTimeout(15000);
         sock.on("connect", () => {
-            this.verbonden = true; this.buf = ""; this.slices = {}; this.tx = {}; this.amp = null;
+            this.verbonden = true; this.buf = ""; this.leeg();
             this.laatsteData = Date.now(); this.logF = {}; this.open = {};
             this.log("Flex verbonden", this.host);
             // elke 5 s een ping; komt er 20 s niets terug, dan is de verbinding dood: opnieuw verbinden
@@ -75,6 +99,7 @@ export class Flex {
                 this.stuur("ping");
             }, 5000);
             ["sub slice all", "sub tx all", "sub amplifier all", "sub radio all",
+             "sub pan all", "sub atu all", "sub apd all", "sub client all", "sub memories all",
              "profile global info", "profile tx info", "profile mic info"].forEach(c => this.stuur(c));
             this.opWijziging();
         });
@@ -91,7 +116,7 @@ export class Flex {
             if (this.sock !== sock) return;
             clearInterval(this.waakhond);
             this.log("Flex verbinding gesloten");
-            this.sock = null; this.verbonden = false; this.slices = {}; this.tx = {}; this.amp = null;
+            this.sock = null; this.verbonden = false; this.leeg(); this.eigenTxKlaar();
             this.opWijziging();
             if (this.wil) this.timer = setTimeout(() => this.start(), 5000);
         });
@@ -105,15 +130,79 @@ export class Flex {
     }
 
     stop() {
+        this.zendStop("verbinding sluit");
+        this.eigenTxKlaar();
         clearTimeout(this.timer);
         clearInterval(this.waakhond);
+        this.verversT.forEach(clearTimeout);
         const s = this.sock;
-        this.sock = null; this.verbonden = false; this.slices = {};
-        if (s) s.destroy();
+        this.sock = null; this.verbonden = false; this.leeg();
+        if (s) { s.end(); setTimeout(() => s.destroy(), 300); }     // eerst laatste opdracht wegsturen
     }
 
-    stuur(cmd) {
+    // ------------------------------------------------------------ zenden
+    zendt() {
+        return this.tx.mox === "1" || this.tx.tune === "1" || /^(TRANSMITTING|PTT_REQUESTED)$/.test(this.interlock.state || "")
+            || /IN_PROGRESS/.test(this.atu.status || "");
+    }
+    // MOX of TUNE aan, met automatische stop na sec seconden
+    zendStart(soort, sec) {
+        if (!this.zenden || !this.verbonden || this.eigenTx || this.zendt() || this.tx.inhibit === "1") return false;
+        if (!Object.values(this.slices).some(x => x.tx === "1")) return false;
+        const cmd = soort === "tune" ? "transmit tune 1" : "xmit 1";
+        this.eigenTx = { soort, tot: Date.now() + sec * 1000 };
+        this.stopT = setTimeout(() => this.zendStop("tijd om"), sec * 1000);
+        this.log("zenden aan:", cmd, "max", sec, "s");
+        // weigert de radio, dan is er niets om te stoppen
+        return this.stuur(cmd, code => { if (code !== 0) { this.eigenTxKlaar(); this.opWijziging(); } });
+    }
+    // zet uit wat wij zelf aanzetten; geeft true als er iets uit te zetten was
+    zendStop(reden) {
+        const e = this.eigenTx;
+        if (!e) return false;
+        this.log("zenden uit:", e.soort, reden || "");
+        this.zendUit(e.soort);
+        this.eigenTxKlaar();
+        return true;
+    }
+    zendUit(soort) {
+        const cmd = soort === "tune" ? "transmit tune 0" : "xmit 0";
+        let n = 0;
+        // de radio moet het bevestigen; anders nog een paar keer proberen
+        const zeg = () => {
+            let klaar = false;
+            this.stuur(cmd, code => { if (code === 0) klaar = true; });
+            if (++n < 5) setTimeout(() => { if (!klaar && this.verbonden && !this.eigenTx) zeg(); }, 500);
+        };
+        zeg();
+        return true;
+    }
+    eigenTxKlaar() {
+        clearTimeout(this.stopT);
+        this.eigenTx = null;
+        if (!this.wil && this.sock) setTimeout(() => { if (!this.wil && !this.eigenTx) this.stop(); }, 1000);
+    }
+
+    // volledige stand opnieuw opvragen: na band, profiel, geheugen enz. veranderen dingen
+    // die de radio niet vanzelf aan ons terugmeldt
+    ververs() {
+        this.verversT.forEach(clearTimeout);
+        this.verversT = [400, 1500].map(ms => setTimeout(() => { this.stuur("sub slice all"); this.stuur("sub tx all"); }, ms));
+    }
+
+    // een GUI-programma (SmartSDR, AetherSDR) volgen, zoals de API het aanraadt
+    bind() {
+        const h = Object.keys(this.clients).filter(x => this.clients[x].client_id);
+        if (this.gebonden && h.some(x => this.clients[x].client_id === this.gebonden)) return;
+        const kies = h.find(x => this.clients[x].local_ptt === "1") || h[0];
+        this.gebonden = kies ? this.clients[kies].client_id : "";
+        if (kies) this.stuur("client bind client_id=" + this.gebonden);
+    }
+
+    // klaar: optioneel, krijgt (code, tekst) van het antwoord
+    stuur(cmd, klaar) {
         if (!this.sock || !this.verbonden) return false;
+        if (klaar) this.antwoord[this.seq] = klaar;
         if (cmd !== "ping") this.open[this.seq] = cmd;
         this.sock.write("C" + (this.seq++) + "|" + cmd + "\n");
         return true;
@@ -125,8 +214,11 @@ export class Flex {
             const m = /^R(\d+)\|([0-9A-Fa-f]+)\|?(.*)$/.exec(line);
             if (!m) return;
             const cmd = this.open[m[1]]; delete this.open[m[1]];
-            if (parseInt(m[2], 16) !== 0) this.log("Flex weigert opdracht", m[1], m[2], m[3]);
+            const code = parseInt(m[2], 16);
+            if (code !== 0) this.log("Flex weigert opdracht", cmd || m[1], m[2], m[3]);
             else if (cmd) this.eigen(cmd);
+            const klaar = this.antwoord[m[1]]; delete this.antwoord[m[1]];
+            if (klaar) klaar(code, m[3]);
             return;
         }
         if (line[0] !== "S") return;
@@ -140,7 +232,8 @@ export class Flex {
             this.opWijziging();
             return;
         }
-        const tr = /^transmit\s+(.*)$/.exec(s);
+        if (this.regel17(s)) { this.opWijziging(); return; }
+        const tr = /^transmit\s+(?!band )(.*)$/.exec(s);
         if (tr) { kv(tr[1], this.tx); this.opWijziging(); return; }
         const am = /^amplifier\s+(\S+)\s*(.*)$/.exec(s);
         if (am) {
@@ -171,6 +264,53 @@ export class Flex {
         this.opWijziging();
     }
 
+    // statusregels die sinds 1.7 gevolgd worden
+    regel17(s) {
+        let m;
+        if ((m = /^interlock\s+(?!band )(.*)$/.exec(s))) {
+            const was = /^(PTT_REQUESTED|TRANSMITTING|UNKEY_REQUESTED)$/.test(this.interlock.state || "");
+            kv(m[1], this.interlock);
+            // radio is zelf gestopt (bijvoorbeeld door de maximale zendtijd van de Flex)
+            if (was && this.eigenTx && /^(READY|RECEIVE|NOT_READY|TIMEOUT|TX_FAULT)$/.test(this.interlock.state || "")) {
+                this.tx.mox = "0"; this.tx.tune = "0"; this.eigenTxKlaar();
+            }
+            return true;
+        }
+        if ((m = /^radio filter_sharpness\s+(\w+)\s+(.*)$/i.exec(s))) {
+            kv(m[2], this.scherpte[m[1].toLowerCase()] = this.scherpte[m[1].toLowerCase()] || {});
+            return true;
+        }
+        if ((m = /^radio\s+(\w+=.*)$/.exec(s))) { kv(m[1], this.radio); return true; }
+        if ((m = /^atu\s+(.*)$/.exec(s))) { kv(m[1], this.atu); return true; }
+        if ((m = /^apd\s+(\w+=.*)$/.exec(s))) { kv(m[1], this.apd); return true; }
+        if ((m = /^display pan\s+(0x[0-9a-f]+)\s*(.*)$/i.exec(s))) {
+            const id = m[1].toLowerCase();
+            if (/^removed\b/.test(m[2])) { delete this.pans[id]; return true; }
+            const nieuw = !this.pans[id];
+            kv(m[2], this.pans[id] = this.pans[id] || {});
+            // bereik van de RF-gain verschilt per model: aan de radio vragen
+            if (nieuw) this.stuur("display pan rfgain_info " + id, (code, t) => {
+                const w = String(t || "").split(",").map(Number);
+                if (code === 0 && w.length >= 3 && w.every(Number.isFinite) && this.pans[id]) this.pans[id].rfgainbereik = w.slice(0, 3);
+            });
+            return true;
+        }
+        if ((m = /^memory\s+(\d+)\s*(.*)$/.exec(s))) {
+            if (/^removed\b/.test(m[2])) { delete this.geheugens[m[1]]; return true; }
+            const g = this.geheugens[m[1]] = this.geheugens[m[1]] || {};
+            kv(m[2], g);
+            for (const k of ["name", "group", "owner"]) if (g[k]) g[k] = g[k].replace(/\x7f/g, " ").trim();
+            return true;
+        }
+        if ((m = /^client\s+(0x[0-9a-f]+)\s+(\w+)\s*(.*)$/i.exec(s))) {
+            if (m[2] === "disconnected") delete this.clients[m[1]];
+            else kv(m[3], this.clients[m[1]] = this.clients[m[1]] || {});
+            this.bind();
+            return true;
+        }
+        return false;
+    }
+
     // De Flex stuurt geen statusmelding terug naar de client die de wijziging zelf deed.
     // Na een geslaagde eigen opdracht passen we de status daarom zelf aan.
     eigen(cmd) {
@@ -179,7 +319,12 @@ export class Flex {
             this.slices[m[1]].RF_frequency = Number(m[2]).toFixed(6);
         } else if ((m = /^slice set (\d+) (.*)$/.exec(cmd)) && this.slices[m[1]]) {
             const d = {}; kv(m[2], d);
-            for (const k of Object.keys(d)) if (SLICEVELD.indexOf(k) !== -1) this.slices[m[1]][k] = d[k];
+            for (const k of Object.keys(d)) {
+                const veld = EIGENVELD["slice " + k] || k;
+                if (SLICEVELD.indexOf(veld) !== -1) this.slices[m[1]][veld] = d[k];
+                // er is altijd maar een zendslice
+                if (k === "tx" && d[k] === "1") for (const j of Object.keys(this.slices)) if (j !== m[1]) this.slices[j].tx = "0";
+            }
         } else if ((m = /^slice (lock|unlock) (\d+)/.exec(cmd)) && this.slices[m[2]]) {
             this.slices[m[2]].lock = m[1] === "lock" ? "1" : "0";
         } else if ((m = /^cw break_in ([01])/.exec(cmd))) {
@@ -187,7 +332,30 @@ export class Flex {
         } else if ((m = /^profile (global|tx|mic) load "(.*)"$/.exec(cmd))) {
             this.profielen[m[1]].current = m[2];
         } else if ((m = /^transmit set (.*)$/.exec(cmd))) {
-            kv(m[1], this.tx);
+            const d = {}; kv(m[1], d);
+            for (const k of Object.keys(d)) this.tx[EIGENVELD["transmit " + k] || k] = d[k];
+        } else if ((m = /^(xmit|transmit tune) ([01])$/.exec(cmd))) {
+            this.tx[m[1] === "xmit" ? "mox" : "tune"] = m[2];
+        } else if ((m = /^(cw|mic) (\w+) (\S+)$/.exec(cmd))) {
+            this.tx[EIGENVELD[m[1] + " " + m[2]] || m[2]] = m[3];
+        } else if ((m = /^mixer (lineout|headphone) (gain|mute) (\d+)$/.exec(cmd))) {
+            this.radio[m[1] + "_" + m[2]] = m[3];
+        } else if ((m = /^radio set (.*)$/.exec(cmd))) {
+            kv(m[1], this.radio);
+        } else if ((m = /^radio filter_sharpness (\w+) (.*)$/.exec(cmd))) {
+            kv(m[2], this.scherpte[m[1]] = this.scherpte[m[1]] || {});
+        } else if ((m = /^profile autosave (on|off)$/.exec(cmd))) {
+            this.radio.auto_save = m[1] === "on" ? "1" : "0";
+        } else if ((m = /^atu set (.*)$/.exec(cmd))) {
+            kv(m[1], this.atu);
+        } else if (cmd === "atu bypass") {
+            this.atu.status = "TUNE_BYPASS";
+        } else if ((m = /^apd (enable=.*)$/.exec(cmd))) {
+            kv(m[1], this.apd);
+        } else if ((m = /^filt (\d+) (-?\d+) (-?\d+)$/.exec(cmd)) && this.slices[m[1]]) {
+            this.slices[m[1]].filter_lo = m[2]; this.slices[m[1]].filter_hi = m[3];
+        } else if ((m = /^display pan set (\S+) (.*)$/.exec(cmd)) && this.pans[m[1]]) {
+            kv(m[2], this.pans[m[1]]);
         } else if ((m = /^amplifier set (\S+) (.*)$/.exec(cmd)) && this.amp && this.amp.handle === m[1]) {
             kv(m[2], this.amp);
         } else return;
@@ -214,6 +382,8 @@ const NAAM = { freq: "", tx: "TX", actief: "Actief", mute: "Mute", diversity: "D
 export function flexTekst(flex, inst) {
     const f = inst.functie || "freq";
     const L = String(inst.slice || "A").toUpperCase();
+    const nieuw = tekst17(flex, inst);
+    if (nieuw) return nieuw;
     if (!flex.verbonden) return { t: (RADIOFUNCTIE.indexOf(f) !== -1 ? "Flex" : "Slice " + L) + "\ngeen\nFlex", s: "fout" };
     if (TXAAN[f]) {
         const [veld, , naam] = TXAAN[f];
@@ -285,11 +455,15 @@ export function flexTekst(flex, inst) {
 export function flexDruk(flex, inst) {
     const f = inst.functie || "freq";
     if (!flex.verbonden) return false;
+    const nieuw = druk17(flex, inst);
+    if (nieuw !== undefined) return nieuw;
+    // tijdens zenden geen antenne, zendslice of heel profiel wisselen: externe relais schakelen dan onder vermogen
+    if (["txant", "rxant", "tx", "profiel", "afstemmen"].indexOf(f) !== -1 && flex.zendt()) return false;
     if (TXAAN[f]) { const [veld, cmd] = TXAAN[f]; return flex.stuur(cmd + (flex.tx[veld] === "1" ? 0 : 1)); }
     if (f === "pgxl") return !!flex.amp && flex.stuur("amplifier set " + flex.amp.handle + " operate=" + (flex.amp.operate === "1" ? 0 : 1));
     if (f === "profiel") {
         const naam = String(inst.profiel || "").replace(/"/g, "");
-        return !!naam && flex.stuur("profile " + (inst.ptype || "global") + " load \"" + naam + "\"");
+        return !!naam && flex.stuur("profile " + (inst.ptype || "global") + " load \"" + naam + "\"", () => flex.ververs());
     }
     const x = flex.slice(inst.slice || "A");
     if (!flex.verbonden || !x) return false;
@@ -306,7 +480,10 @@ export function flexDruk(flex, inst) {
             const a = String(inst.ant || "ANT1").toUpperCase();
             const lijst = String((f === "rxant" ? sl.ant_list : sl.tx_ant_list) || "");
             if (lijst && lijst.split(",").indexOf(a) === -1) return false;     // poort bestaat niet op deze Flex
-            return flex.stuur("slice set " + i + " " + f + "=" + a);
+            // nogmaals drukken: terug naar de gewone antenne (bijvoorbeeld beverage -> ANT1)
+            const terug = String(inst.terug || "").toUpperCase();
+            const doel = f === "rxant" && terug && sl.rxant === a ? terug : a;
+            return flex.stuur("slice set " + i + " " + f + "=" + doel);
         }
         case "agc":       return flex.stuur("slice set " + i + " agc_mode=" + String(inst.agc || "fast").toLowerCase());
         case "lock":      return flex.stuur("slice " + (sl.lock === "1" ? "unlock " : "lock ") + i);

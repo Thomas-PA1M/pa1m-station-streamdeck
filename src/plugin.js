@@ -12,6 +12,7 @@ import { join } from "node:path";
 const ACTION = "com.pa1m.station.knop";
 const FLEXACTION = "com.pa1m.station.flex";
 import { Flex, flexTekst, flexDruk, RADIOFUNCTIE } from "./flex.js";
+import { isRadioFunctie, herhaalt, vasthouden, flexGegevens } from "./functies.js";
 const STANDAARD_ADRES = "http://192.168.178.234:1880";
 const INTERVAL = 500;            // ms tussen twee vragen aan Node-RED
 const TIMEOUT = 2000;            // ms voor een vraag mislukt heet
@@ -41,7 +42,17 @@ ws.on("open", () => {
     send({ event: "getGlobalSettings", context: arg.pluginUUID });
     log("verbonden met Stream Deck");
 });
-ws.on("close", () => process.exit(0));
+// Stream Deck-app sluit: een zender die wij aanzetten eerst weer uitzetten
+let sluit = false;
+function einde() {
+    if (sluit) return;
+    sluit = true;
+    const bezigMetZenden = flex.zendStop("Stream Deck gesloten");
+    setTimeout(() => process.exit(0), bezigMetZenden ? 400 : 0);
+}
+ws.on("close", einde);
+process.on("SIGTERM", einde);
+process.on("SIGINT", einde);
 
 ws.on("message", data => {
     let m;
@@ -53,6 +64,9 @@ ws.on("message", data => {
         case "didReceiveGlobalSettings":
             adres = schoonAdres(settings.adres) || STANDAARD_ADRES;
             flex.zetAdres(settings.flex);
+            flex.zenden = settings.zenden === true;
+            zetKleuren(settings);
+            tekenFlex();
             break;
         case "willAppear":
             if (m.action === FLEXACTION) {
@@ -61,23 +75,30 @@ ws.on("message", data => {
                 tekenFlex();
                 break;
             }
-            knoppen.set(ctx, { pad: schoonPad(settings.pad), laatste: "" });
+            knoppen.set(ctx, { pad: schoonPad(settings.pad), s: settings, laatste: "" });
             teken(ctx, { t: "…", s: "nvt" });
             vraag();
             break;
         case "willDisappear":
             knoppen.delete(ctx);
+            los(ctx);
             if (flexKnoppen.delete(ctx)) flex.nodig(flexKnoppen.size > 0);
             break;
         case "didReceiveSettings": {
             const fk = flexKnoppen.get(ctx);
             if (fk) { fk.s = settings; fk.laatste = ""; tekenFlex(); break; }
             const k = knoppen.get(ctx);
-            if (k) { k.pad = schoonPad(settings.pad); k.laatste = ""; }
+            if (k) { k.pad = schoonPad(settings.pad); k.s = settings; k.laatste = ""; }
             vraag();
             break;
         }
         case "sendToPlugin":
+            if (m.payload && m.payload.kleuren) zetKleuren(m.payload.kleuren);
+            if (m.payload && typeof m.payload.zenden === "boolean") {
+                flex.zenden = m.payload.zenden;
+                if (!flex.zenden) flex.zendStop("zendknoppen uitgezet");
+                tekenFlex();
+            }
             if (m.payload && typeof m.payload.flex === "string") flex.zetAdres(m.payload.flex);
             if (m.payload && typeof m.payload.adres === "string") {
                 adres = schoonAdres(m.payload.adres) || STANDAARD_ADRES;
@@ -88,18 +109,47 @@ ws.on("message", data => {
             if (flexKnoppen.has(ctx)) {
                 const pl = {};
                 for (const t of Object.keys(flex.profielen)) pl[t] = flex.profielen[t].list;
-                send({ event: "sendToPropertyInspector", action: FLEXACTION, context: ctx, payload: { profielen: pl } });
+                send({ event: "sendToPropertyInspector", action: FLEXACTION, context: ctx, payload: Object.assign({ profielen: pl }, flexGegevens(flex)) });
             }
             break;
         case "keyDown":
             if (flexKnoppen.has(ctx)) {
-                if (!flexDruk(flex, flexKnoppen.get(ctx).s)) send({ event: "showAlert", context: ctx });
+                flexIn(ctx);
                 break;
             }
             druk(ctx);
             break;
+        case "keyUp":
+            los(ctx);
+            break;
     }
 });
+
+// Flex-knop ingedrukt. Omhoog/omlaag herhaalt zolang je vasthoudt; knoppen die iets
+// weggooien of overschrijven doen pas iets na 0,8 s vasthouden.
+const ingedrukt = new Map();     // context -> timer
+function flexIn(ctx) {
+    los(ctx);
+    const doe = () => {
+        const k = flexKnoppen.get(ctx);
+        if (!k) return false;
+        const ok = flexDruk(flex, k.s);
+        if (!ok) send({ event: "showAlert", context: ctx });
+        return ok;
+    };
+    const inst = flexKnoppen.get(ctx).s;
+    if (vasthouden(inst)) {
+        ingedrukt.set(ctx, setTimeout(() => { ingedrukt.delete(ctx); if (doe()) send({ event: "showOk", context: ctx }); }, 800));
+        return;
+    }
+    if (!doe() || !herhaalt(inst)) return;
+    const nog = () => { if (doe()) ingedrukt.set(ctx, setTimeout(nog, 130)); else ingedrukt.delete(ctx); };
+    ingedrukt.set(ctx, setTimeout(nog, 450));
+}
+function los(ctx) {
+    clearTimeout(ingedrukt.get(ctx));
+    ingedrukt.delete(ctx);
+}
 
 function schoonPad(p) {
     p = String(p || "").trim();
@@ -198,10 +248,39 @@ function kleur(pad, s) {
     }
 }
 
+// Eigen kleuren: per knop (instellingen kleurAan/kleurUit), anders voor alle knoppen (globaal), anders standaard
+const HEX = /^#[0-9a-f]{6}$/i;
+let alleKleuren = { kleurAan: "", kleurUit: "" };
+function zetKleuren(g) {
+    const n = { kleurAan: HEX.test(g.kleurAan || "") ? g.kleurAan : "", kleurUit: HEX.test(g.kleurUit || "") ? g.kleurUit : "" };
+    if (n.kleurAan === alleKleuren.kleurAan && n.kleurUit === alleKleuren.kleurUit) return;
+    alleKleuren = n;
+    for (const k of knoppen.values()) k.laatste = "";
+    for (const k of flexKnoppen.values()) k.laatste = "";
+    tekenFlex();
+    vraag();
+}
+function eigenKleuren(st) {
+    st = st || {};
+    return { aan: HEX.test(st.kleurAan || "") ? st.kleurAan : alleKleuren.kleurAan,
+             uit: HEX.test(st.kleurUit || "") ? st.kleurUit : alleKleuren.kleurUit };
+}
+// leesbare tekstkleur op een eigen achtergrond
+function tekstOp(bg) {
+    const n = parseInt(bg.slice(1), 16);
+    const l = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
+    return l > 0.6 ? "#111111" : "#ffffff";
+}
+
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-function svg(pad, d) {
+function svg(pad, d, eigen) {
     const c = kleur(pad, d.s);
+    if (eigen) {
+        const uit = ["aan", "bezet", "nvt", "fout", "focus", "info"].indexOf(d.s) === -1;
+        const bg = d.s === "aan" ? eigen.aan : uit ? eigen.uit : "";
+        if (bg) { c.bg = bg; c.fg = tekstOp(bg); }
+    }
     const regels = String(d.t || "").split("\n").slice(0, 5);
     const n = regels.length;
     const fs = n <= 2 ? 30 : n === 3 ? 26 : n === 4 ? 22 : 19;
@@ -221,7 +300,7 @@ function svg(pad, d) {
 function teken(ctx, d) {
     const k = knoppen.get(ctx);
     if (!k) return;
-    const beeld = svg(k.pad, d);
+    const beeld = svg(k.pad, d, eigenKleuren(k.s));
     if (beeld === k.laatste) return;                       // niets veranderd: niet opnieuw sturen
     k.laatste = beeld;
     send({ event: "setImage", context: ctx,
@@ -233,9 +312,9 @@ function tekenFlex() {
     for (const [ctx, k] of flexKnoppen) {
         const d = flexTekst(flex, k.s);
         const f = k.s.functie || "freq";
-        const pad = f === "profiel" ? "/profiel/x" : RADIOFUNCTIE.indexOf(f) !== -1 ? "/auto"
+        const pad = f === "profiel" ? "/profiel/x" : (RADIOFUNCTIE.indexOf(f) !== -1 || isRadioFunctie(f)) ? "/auto"
                   : String(k.s.slice || "A").toUpperCase() === "B" ? "/r2/x" : "/r1/x";
-        const beeld = svg(pad, d);
+        const beeld = svg(pad, d, eigenKleuren(k.s));
         if (beeld === k.laatste) continue;
         k.laatste = beeld;
         send({ event: "setImage", context: ctx,

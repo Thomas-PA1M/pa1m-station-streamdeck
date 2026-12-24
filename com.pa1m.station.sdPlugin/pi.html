@@ -10,6 +10,14 @@
   .rij select, .rij input { flex: 1; background: #3d3d3d; color: #e8e8e8; border: 1px solid #555; border-radius: 3px; padding: 4px 6px; font-size: 12px; }
   .uitleg { color: #8a8a8a; font-size: 11px; margin: 10px 0 0 120px; line-height: 1.4; }
   code { color: #c8c8c8; }
+  .kop { color: #c8c8c8; font-weight: 600; margin: 14px 0 4px 120px; }
+  .rij input.kleur { flex: 0 0 52px; height: 26px; padding: 1px 2px; }
+  .rij input[type=checkbox] { flex: 0 0 auto; margin: 0 8px 0 0; }
+  .rij .naast { flex: 1; }
+  .rij button { background: #3d3d3d; color: #e8e8e8; border: 1px solid #555; border-radius: 3px; padding: 4px 8px; font-size: 12px; cursor: pointer; }
+  .rij button.klein { margin-left: 6px; padding: 3px 8px; }
+  .rij button:hover { background: #4a4a4a; }
+  .let { color: #ffb454; }
 </style>
 </head>
 <body>
@@ -64,6 +72,15 @@
   </div>
   <p class="uitleg">Het adres van Node-RED geldt voor alle knoppen.<br>
     Groen = actief, rood = bezet door de andere radio, donker = niet op deze band.</p>
+  <div class="kop">Kleuren</div>
+  <div class="rij"><label for="kAan">Aan / gekozen</label>
+    <input id="kAan" type="color" class="kleur"><button id="kAanW" class="klein" title="Standaardkleur">&#8634;</button></div>
+  <div class="rij"><label for="kUit">Uit</label>
+    <input id="kUit" type="color" class="kleur"><button id="kUitW" class="klein" title="Standaardkleur">&#8634;</button></div>
+  <div class="rij"><label></label><button id="kAlle">Voor alle knoppen gebruiken</button></div>
+  <div class="rij"><label></label><button id="kStd">Alle knoppen standaard</button></div>
+  <p class="uitleg" id="kUitleg"></p>
+
 
 <script>
 let ws, uuid, instellingen = {}, globaal = {};
@@ -82,7 +99,7 @@ function connectElgatoStreamDeckSocket(port, inUUID, registerEvent, info, action
         const m = JSON.parse(e.data);
         if (m.event === "didReceiveGlobalSettings") {
             globaal = (m.payload && m.payload.settings) || {};
-            $("adres").value = globaal.adres || "";
+            $("adres").value = globaal.adres || ""; kToon();
         }
         if (m.event === "didReceiveSettings") {
             instellingen = (m.payload && m.payload.settings) || {};
@@ -96,6 +113,7 @@ function toon() {
     $("pad").value = p;
     const opt = [...$("keuze").options].find(o => o.value === p);
     $("keuze").value = opt ? p : "";
+    kToon();
 }
 
 function bewaar() {
@@ -118,6 +136,33 @@ $("adres").addEventListener("change", () => {
     ws.send(JSON.stringify({ event: "setGlobalSettings", context: uuid, payload: globaal }));
     ws.send(JSON.stringify({ event: "sendToPlugin", action: "com.pa1m.station.knop", context: uuid, payload: { adres: globaal.adres } }));
 });
+
+// ---- eigen kleuren (per knop; of voor alle knoppen via de globale instellingen) ----
+const KL = { kleurAan: { id: "kAan", std: "#2e9d4a" }, kleurUit: { id: "kUit", std: "#3a3a3a" } };
+function kToon() {
+    const i = instellingen, uitleg = [];
+    for (const k of Object.keys(KL)) {
+        const eigen = i[k], alle = globaal[k];
+        $(KL[k].id).value = eigen || alle || KL[k].std;
+        uitleg.push((k === "kleurAan" ? "Aan" : "Uit") + ": " + (eigen ? "eigen kleur van deze knop" : alle ? "kleur voor alle knoppen" : "standaard"));
+    }
+    $("kUitleg").innerHTML = uitleg.join("<br>") + "<br>Rood (bezet, mute, lock, zenden) en donker (niet beschikbaar) blijven zoals ze zijn.";
+}
+function kZetKnop() { ws.send(JSON.stringify({ event: "setSettings", context: uuid, payload: instellingen })); kToon(); }
+function kZetAlle() {
+    ws.send(JSON.stringify({ event: "setGlobalSettings", context: uuid, payload: globaal }));
+    ws.send(JSON.stringify({ event: "sendToPlugin", action: "com.pa1m.station.knop", context: uuid,
+        payload: { kleuren: { kleurAan: globaal.kleurAan || "", kleurUit: globaal.kleurUit || "" } } }));
+}
+for (const k of Object.keys(KL)) {
+    $(KL[k].id).addEventListener("input", () => { instellingen[k] = $(KL[k].id).value; kZetKnop(); });
+    $(KL[k].id + "W").addEventListener("click", () => { delete instellingen[k]; kZetKnop(); });
+}
+$("kAlle").addEventListener("click", () => {
+    for (const k of Object.keys(KL)) { globaal[k] = $(KL[k].id).value; delete instellingen[k]; }
+    kZetAlle(); kZetKnop();
+});
+$("kStd").addEventListener("click", () => { for (const k of Object.keys(KL)) delete globaal[k]; kZetAlle(); kToon(); });
 </script>
 </body>
 </html>

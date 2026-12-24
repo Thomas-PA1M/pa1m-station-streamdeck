@@ -35,9 +35,9 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
   mod
 ));
 
-// node_modules/ws/lib/constants.js
+// ../b/node_modules/ws/lib/constants.js
 var require_constants = __commonJS({
-  "node_modules/ws/lib/constants.js"(exports, module) {
+  "../b/node_modules/ws/lib/constants.js"(exports, module) {
     "use strict";
     var BINARY_TYPES = ["nodebuffer", "arraybuffer", "fragments"];
     var hasBlob = typeof Blob !== "undefined";
@@ -58,9 +58,9 @@ var require_constants = __commonJS({
   }
 });
 
-// node_modules/ws/lib/buffer-util.js
+// ../b/node_modules/ws/lib/buffer-util.js
 var require_buffer_util = __commonJS({
-  "node_modules/ws/lib/buffer-util.js"(exports, module) {
+  "../b/node_modules/ws/lib/buffer-util.js"(exports, module) {
     "use strict";
     var { websocketMask, websocketUnmask } = __require("http");
     var {
@@ -168,9 +168,9 @@ var require_buffer_util = __commonJS({
   }
 });
 
-// node_modules/ws/lib/limiter.js
+// ../b/node_modules/ws/lib/limiter.js
 var require_limiter = __commonJS({
-  "node_modules/ws/lib/limiter.js"(exports, module) {
+  "../b/node_modules/ws/lib/limiter.js"(exports, module) {
     "use strict";
     var kDone = /* @__PURE__ */ Symbol("kDone");
     var kRun = /* @__PURE__ */ Symbol("kRun");
@@ -218,9 +218,9 @@ var require_limiter = __commonJS({
   }
 });
 
-// node_modules/ws/lib/permessage-deflate.js
+// ../b/node_modules/ws/lib/permessage-deflate.js
 var require_permessage_deflate = __commonJS({
-  "node_modules/ws/lib/permessage-deflate.js"(exports, module) {
+  "../b/node_modules/ws/lib/permessage-deflate.js"(exports, module) {
     "use strict";
     var zlib = __require("zlib");
     var bufferUtil = require_buffer_util();
@@ -606,9 +606,9 @@ var require_permessage_deflate = __commonJS({
   }
 });
 
-// node_modules/ws/lib/validation.js
+// ../b/node_modules/ws/lib/validation.js
 var require_validation = __commonJS({
-  "node_modules/ws/lib/validation.js"(exports, module) {
+  "../b/node_modules/ws/lib/validation.js"(exports, module) {
     "use strict";
     var { isUtf8 } = __require("buffer");
     var { hasBlob } = require_constants();
@@ -807,9 +807,9 @@ var require_validation = __commonJS({
   }
 });
 
-// node_modules/ws/lib/receiver.js
+// ../b/node_modules/ws/lib/receiver.js
 var require_receiver = __commonJS({
-  "node_modules/ws/lib/receiver.js"(exports, module) {
+  "../b/node_modules/ws/lib/receiver.js"(exports, module) {
     "use strict";
     var { Writable } = __require("stream");
     var PerMessageDeflate2 = require_permessage_deflate();
@@ -1476,9 +1476,9 @@ var require_receiver = __commonJS({
   }
 });
 
-// node_modules/ws/lib/sender.js
+// ../b/node_modules/ws/lib/sender.js
 var require_sender = __commonJS({
-  "node_modules/ws/lib/sender.js"(exports, module) {
+  "../b/node_modules/ws/lib/sender.js"(exports, module) {
     "use strict";
     var { Duplex } = __require("stream");
     var { randomFillSync } = __require("crypto");
@@ -1972,9 +1972,9 @@ var require_sender = __commonJS({
   }
 });
 
-// node_modules/ws/lib/event-target.js
+// ../b/node_modules/ws/lib/event-target.js
 var require_event_target = __commonJS({
-  "node_modules/ws/lib/event-target.js"(exports, module) {
+  "../b/node_modules/ws/lib/event-target.js"(exports, module) {
     "use strict";
     var { kForOnEventAttribute, kListener } = require_constants();
     var kCode = /* @__PURE__ */ Symbol("kCode");
@@ -2201,9 +2201,9 @@ var require_event_target = __commonJS({
   }
 });
 
-// node_modules/ws/lib/extension.js
+// ../b/node_modules/ws/lib/extension.js
 var require_extension = __commonJS({
-  "node_modules/ws/lib/extension.js"(exports, module) {
+  "../b/node_modules/ws/lib/extension.js"(exports, module) {
     "use strict";
     var { tokenChars } = require_validation();
     function push(dest, name, elem) {
@@ -2354,9 +2354,9 @@ var require_extension = __commonJS({
   }
 });
 
-// node_modules/ws/lib/websocket.js
+// ../b/node_modules/ws/lib/websocket.js
 var require_websocket = __commonJS({
-  "node_modules/ws/lib/websocket.js"(exports, module) {
+  "../b/node_modules/ws/lib/websocket.js"(exports, module) {
     "use strict";
     var EventEmitter = __require("events");
     var https = __require("https");
@@ -3306,9 +3306,9 @@ var require_websocket = __commonJS({
   }
 });
 
-// node_modules/ws/lib/stream.js
+// ../b/node_modules/ws/lib/stream.js
 var require_stream = __commonJS({
-  "node_modules/ws/lib/stream.js"(exports, module) {
+  "../b/node_modules/ws/lib/stream.js"(exports, module) {
     "use strict";
     var WebSocket2 = require_websocket();
     var { Duplex } = __require("stream");
@@ -3404,9 +3404,9 @@ var require_stream = __commonJS({
   }
 });
 
-// node_modules/ws/lib/subprotocol.js
+// ../b/node_modules/ws/lib/subprotocol.js
 var require_subprotocol = __commonJS({
-  "node_modules/ws/lib/subprotocol.js"(exports, module) {
+  "../b/node_modules/ws/lib/subprotocol.js"(exports, module) {
     "use strict";
     var { tokenChars } = require_validation();
     function parse(header) {
@@ -3449,9 +3449,9 @@ var require_subprotocol = __commonJS({
   }
 });
 
-// node_modules/ws/lib/websocket-server.js
+// ../b/node_modules/ws/lib/websocket-server.js
 var require_websocket_server = __commonJS({
-  "node_modules/ws/lib/websocket-server.js"(exports, module) {
+  "../b/node_modules/ws/lib/websocket-server.js"(exports, module) {
     "use strict";
     var EventEmitter = __require("events");
     var http = __require("http");
@@ -3857,7 +3857,7 @@ var require_websocket_server = __commonJS({
   }
 });
 
-// node_modules/ws/wrapper.mjs
+// ../b/node_modules/ws/wrapper.mjs
 var import_stream = __toESM(require_stream(), 1);
 var import_extension = __toESM(require_extension(), 1);
 var import_permessage_deflate = __toESM(require_permessage_deflate(), 1);
@@ -3874,6 +3874,570 @@ import { join } from "node:path";
 
 // src/flex.js
 import { Socket } from "node:net";
+
+// src/functies.js
+var EIGENVELD = {
+  "transmit mon": "sb_monitor",
+  "transmit miclevel": "mic_level",
+  "transmit am_carrier": "am_carrier_level",
+  "transmit filter_low": "lo",
+  "transmit filter_high": "hi",
+  "cw wpm": "speed",
+  "cw mode": "iambic_mode",
+  "cw swap": "swap_paddles",
+  "mic input": "mic_selection",
+  "mic boost": "mic_boost",
+  "mic bias": "mic_bias",
+  "mic acc": "mic_acc",
+  "slice lms_nr": "nrl",
+  "slice speex_nr": "nrs",
+  "slice lms_anf": "anfl",
+  "slice rnnoise": "rnn",
+  "slice lms_nr_level": "nrl_level",
+  "slice speex_nr_level": "nrs_level",
+  "slice lms_anf_level": "anfl_level"
+};
+var isAan = (v) => v === "1" || v === "on";
+var bit = (v) => isAan(v) ? 0 : 1;
+var grens = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+var SLICEAAN = {
+  nrl: ["nrl", "lms_nr", "NRL"],
+  nrs: ["nrs", "speex_nr", "NRS"],
+  nrf: ["nrf", "nrf", "NRF"],
+  rnn: ["rnn", "rnnoise", "RNN"],
+  anfl: ["anfl", "lms_anf", "ANFL"],
+  anft: ["anft", "anft", "ANFT"],
+  esc: ["esc", "esc", "ESC"],
+  opnemen: ["record", "record", "Opnemen"],
+  afspelen: ["play", "play", "Afspelen"]
+};
+var RADIOAAN = {
+  lijnmute: ["radio", "lineout_mute", "mixer lineout mute ", "Speaker\nmute", 1],
+  hoofdmute: ["radio", "headphone_mute", "mixer headphone mute ", "Koptel.\nmute", 1],
+  fdx: ["radio", "full_duplex_enabled", "radio set full_duplex_enabled=", "FDX"],
+  binaural: ["radio", "binaural_rx", "radio set binaural_rx=", "Binaural"],
+  autosave: ["radio", "auto_save", "profile autosave ", "Profiel\nautosave"],
+  inhibit: ["tx", "inhibit", "transmit set inhibit=", "TX\nblokkeren", 1],
+  daxtx: ["tx", "dax", "transmit set dax=", "TX\nDAX"],
+  dexp: ["tx", "compander", "transmit set compander=", "TX\nDEXP"],
+  sidetone: ["tx", "sidetone", "cw sidetone ", "CW\nSidetone"],
+  iambic: ["tx", "iambic", "cw iambic ", "CW\nIambic"],
+  paddles: ["tx", "swap_paddles", "cw swap ", "Paddles\nomdraaien"],
+  micboost: ["tx", "mic_boost", "mic boost ", "Mic\nBoost"],
+  micbias: ["tx", "mic_bias", "mic bias ", "Mic\nBias"],
+  micacc: ["tx", "mic_acc", "mic acc ", "Mic\nACC"],
+  atumem: ["atu", "memories_enabled", "atu set memories_enabled=", "ATU\ngeheugen"],
+  apd: ["apd", "enable", "apd enable=", "APD"]
+};
+var SLICENIV = {
+  volume: { veld: "audio_level", n: "Volume", lo: 0, hi: 100, stap: 5 },
+  balans: { veld: "audio_pan", n: "Balans", lo: 0, hi: 100, stap: 5 },
+  agct: { veld: "agc_threshold", n: "AGC-T", lo: 0, hi: 100, stap: 5 },
+  nbniv: { veld: "nb_level", n: "NB", lo: 0, hi: 100, stap: 5 },
+  nrniv: { veld: "nr_level", n: "NR", lo: 0, hi: 100, stap: 5 },
+  anfniv: { veld: "anf_level", n: "ANF", lo: 0, hi: 100, stap: 5 },
+  apfniv: { veld: "apf_level", n: "APF", lo: 0, hi: 100, stap: 5 },
+  wnbniv: { veld: "wnb_level", n: "WNB", lo: 0, hi: 100, stap: 5 },
+  sqlniv: { veld: "squelch_level", n: "Squelch", lo: 0, hi: 100, stap: 5 },
+  nrlniv: { veld: "nrl_level", alt: "lms_nr_level", cmd: "lms_nr_level", n: "NRL", lo: 0, hi: 100, stap: 5 },
+  nrsniv: { veld: "nrs_level", alt: "speex_nr_level", cmd: "speex_nr_level", n: "NRS", lo: 0, hi: 50, stap: 5 },
+  anflniv: { veld: "anfl_level", alt: "lms_anf_level", cmd: "lms_anf_level", n: "ANFL", lo: 0, hi: 100, stap: 5 },
+  ritniv: { veld: "rit_freq", n: "RIT", lo: -99999, hi: 99999, stap: 10, e: " Hz", aan: "rit_on" },
+  xitniv: { veld: "xit_freq", n: "XIT", lo: -99999, hi: 99999, stap: 10, e: " Hz", aan: "xit_on" },
+  escgain: { veld: "esc_gain", n: "ESC gain", lo: 0, hi: 2, stap: 0.05, dec: 2 },
+  escfase: { veld: "esc_phase_shift", n: "ESC fase", lo: 0, hi: 6.283, stap: 0.1, dec: 2, rond: true }
+};
+var RADIONIV = {
+  rfpower: { obj: "tx", veld: "rfpower", cmd: "transmit set rfpower=", n: "Vermogen", lo: 0, hi: 100, stap: 5 },
+  tunepower: { obj: "tx", veld: "tunepower", cmd: "transmit set tunepower=", n: "Tune-\nvermogen", lo: 0, hi: 100, stap: 1 },
+  lijngain: { obj: "radio", veld: "lineout_gain", cmd: "mixer lineout gain ", n: "Speaker", lo: 0, hi: 100, stap: 5 },
+  hoofdgain: { obj: "radio", veld: "headphone_gain", cmd: "mixer headphone gain ", n: "Koptel.", lo: 0, hi: 100, stap: 5 },
+  cwspeed: { obj: "tx", veld: "speed", cmd: "cw wpm ", n: "CW-snelheid", lo: 5, hi: 100, stap: 1, e: " wpm" },
+  cwpitch: { obj: "tx", veld: "pitch", cmd: "cw pitch ", n: "CW pitch", lo: 100, hi: 6e3, stap: 10, e: " Hz" },
+  cwdelay: { obj: "tx", veld: "break_in_delay", cmd: "cw break_in_delay ", n: "CW delay", lo: 0, hi: 2e3, stap: 50, e: " ms" },
+  moncw: { obj: "tx", veld: "mon_gain_cw", cmd: "transmit set mon_gain_cw=", n: "MON CW", lo: 0, hi: 100, stap: 5 },
+  monsb: { obj: "tx", veld: "mon_gain_sb", cmd: "transmit set mon_gain_sb=", n: "MON fonie", lo: 0, hi: 100, stap: 5 },
+  micniv: { obj: "tx", veld: "mic_level", cmd: "transmit set miclevel=", n: "Mic", lo: 0, hi: 100, stap: 5 },
+  voxniv: { obj: "tx", veld: "vox_level", cmd: "transmit set vox_level=", n: "VOX", lo: 0, hi: 100, stap: 5 },
+  voxdelay: { obj: "tx", veld: "vox_delay", cmd: "transmit set vox_delay=", n: "VOX delay", lo: 0, hi: 100, stap: 5 },
+  dexpniv: { obj: "tx", veld: "compander_level", cmd: "transmit set compander_level=", n: "DEXP", lo: 0, hi: 100, stap: 5 },
+  amcarrier: { obj: "tx", veld: "am_carrier_level", cmd: "transmit set am_carrier=", n: "AM carrier", lo: 0, hi: 100, stap: 5 },
+  txlaag: { obj: "tx", veld: "lo", n: "TX-filter\nlaag", lo: 0, hi: 9950, stap: 50, e: " Hz" },
+  txhoog: { obj: "tx", veld: "hi", n: "TX-filter\nhoog", lo: 50, hi: 1e4, stap: 50, e: " Hz" }
+};
+var BANDEN = {
+  2200: [0.1357, 0.1378],
+  630: [0.472, 0.479],
+  160: [1.8, 2],
+  80: [3.5, 4],
+  60: [5.25, 5.45],
+  40: [7, 7.3],
+  30: [10.1, 10.15],
+  20: [14, 14.35],
+  17: [18.068, 18.168],
+  15: [21, 21.45],
+  12: [24.89, 24.99],
+  10: [28, 29.7],
+  6: [50, 54]
+};
+var PROC = ["NOR", "DX", "DX+"];
+var KEYER = { a: ["0", "A"], b: ["1", "B"] };
+var TUNEMODE = { single_tone: "1 toon", two_tone: "2 tonen" };
+var SLICEOVERIG = ["band", "stapop", "stap", "filter", "filterniv", "rfgain", "daxkan", "split", "wissel", "kopie", "sluit"];
+var RADIOOVERIG = [
+  "mox",
+  "tune",
+  "atu",
+  "atubypass",
+  "allesmute",
+  "nieuwslice",
+  "cwtekst",
+  "cwmacro",
+  "cwstop",
+  "procstand",
+  "micin",
+  "keyer",
+  "tunemode",
+  "scherpte",
+  "geheugen",
+  "geheugenop",
+  "profielop"
+];
+var heeft = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+function isRadioFunctie(f) {
+  return heeft(RADIOAAN, f) || heeft(RADIONIV, f) || RADIOOVERIG.indexOf(f) !== -1;
+}
+var isSliceFunctie = (f) => heeft(SLICEAAN, f) || heeft(SLICENIV, f) || SLICEOVERIG.indexOf(f) !== -1;
+var metRichting = (f) => heeft(SLICENIV, f) || heeft(RADIONIV, f) || ["stapop", "stap", "filterniv", "rfgain"].indexOf(f) !== -1;
+function herhaalt(inst) {
+  const f = inst.functie;
+  return metRichting(f) && (inst.actie || "op") !== "vast" && inst.actie !== "toon" && ["rfpower", "tunepower", "stap", "rfgain"].indexOf(f) === -1;
+}
+function vasthouden(inst) {
+  return ["sluit", "profielop", "geheugenop"].indexOf(inst.functie) !== -1;
+}
+function flexGegevens(flex2) {
+  return { zenden: flex2.zenden, geheugens: Object.keys(flex2.geheugens).map((i) => ({ i, naam: geheugenNaam(flex2.geheugens[i], i) })) };
+}
+var geheugenNaam = (g, i) => g && (g.name || (g.freq ? Number(g.freq).toFixed(3) : "")) || "M" + i;
+var getal = (v) => {
+  const n = Number(String(v === void 0 ? "" : v).replace(",", "."));
+  return String(v || "").trim() !== "" && Number.isFinite(n) ? n : null;
+};
+function toonGetal(v, d) {
+  return (d.dec ? v.toFixed(d.dec) : String(Math.round(v))) + (d.e || "");
+}
+var pijl = (inst) => inst.actie === "neer" ? " \u25BC" : (inst.actie || "op") === "op" ? " \u25B2" : "";
+function nieuweWaarde(inst, nu, d) {
+  const a = inst.actie || "op", w = getal(inst.waarde);
+  let v;
+  if (a === "vast") {
+    if (w === null) return null;
+    v = w;
+  } else if (a === "toon" || nu === null) return null;
+  else v = nu + (a === "neer" ? -1 : 1) * (w ? Math.abs(w) : d.stap);
+  if (d.rond) {
+    if (v < d.lo) v += d.hi;
+    if (v > d.hi) v -= d.hi;
+  }
+  v = grens(v, d.lo, d.hi);
+  return d.dec ? Number(v.toFixed(3)) : Math.round(v);
+}
+function niveauTekst(kop, inst, nu, d) {
+  if (inst.actie === "vast") {
+    const w = getal(inst.waarde);
+    if (w === null) return { t: kop + "\nwaarde?", s: "fout" };
+    return { t: kop + "\n" + toonGetal(w, d), s: nu !== null && Math.abs(nu - w) < (d.dec ? 6e-3 : 0.5) ? "aan" : "uit" };
+  }
+  return { t: kop + pijl(inst) + "\n" + (nu === null ? "\u2014" : toonGetal(nu, d)), s: nu === null ? "nvt" : d.aan ? d.aan.is ? "aan" : "uit" : "uit" };
+}
+var lees = (o, d) => getal(o[d.veld] !== void 0 ? o[d.veld] : d.alt ? o[d.alt] : void 0);
+function filterVoor(sl, b) {
+  const m = String(sl.mode || "").toUpperCase(), lo = Number(sl.filter_lo || 0), hi = Number(sl.filter_hi || 0);
+  b = Math.round(b);
+  if (m === "FM" || m === "NFM" || m === "DFM") return null;
+  if (m === "USB") {
+    const l2 = lo > 0 && lo < 1e3 ? lo : 100;
+    return [l2, l2 + b];
+  }
+  if (m === "LSB") {
+    const l2 = hi < 0 && hi > -1e3 ? hi : -100;
+    return [l2 - b, l2];
+  }
+  if (m === "CW" || m === "AM" || m === "SAM") return [-Math.round(b / 2), Math.round(b / 2)];
+  let l = Math.round((lo + hi) / 2 - b / 2), h = l + b;
+  if (m === "DIGU" && l < 0) {
+    h -= l;
+    l = 0;
+  }
+  if (m === "DIGL" && h > 0) {
+    l -= h;
+    h = 0;
+  }
+  return [l, h];
+}
+var breedte = (sl) => sl.filter_lo === void 0 || sl.filter_hi === void 0 ? null : Math.abs(Number(sl.filter_hi) - Number(sl.filter_lo));
+var FILTERNIV = { lo: 50, hi: 12e3, stap: 100, e: " Hz" };
+function panVan(flex2, sl) {
+  return sl.pan ? flex2.pans[String(sl.pan).toLowerCase()] || null : null;
+}
+function rfgainD(pan) {
+  const b = pan && pan.rfgainbereik || [-8, 32, 8];
+  return { lo: b[0], hi: b[1], stap: b[2] || 8, e: " dB" };
+}
+function stapLijst(sl) {
+  const l = String(sl.step_list || "").split(",").map(Number).filter((x) => x > 0);
+  return l.length ? l : [1, 10, 50, 100, 500, 1e3];
+}
+function tweedeSlice(flex2) {
+  const alle = Object.keys(flex2.slices).map((i) => ({ i, sl: flex2.slices[i] }));
+  const a = alle.find((x) => x.sl.active === "1") || alle[0];
+  if (!a || !a.sl.pan) return null;
+  const anderen = alle.filter((x) => x.i !== a.i && x.sl.pan === a.sl.pan).sort((x, y) => Number(y.i) - Number(x.i));
+  return { a, extra: anderen[0] || null };
+}
+var txSlice = (flex2) => Object.keys(flex2.slices).map((i) => ({ i, sl: flex2.slices[i] })).find((x) => x.sl.tx === "1") || null;
+var mhz = (v) => Number(v).toFixed(6);
+var zendKnop = (f) => ["mox", "tune", "atu", "cwtekst", "cwmacro"].indexOf(f) !== -1;
+function zendTijd(inst, soort) {
+  const w = getal(inst.sec);
+  return soort === "tune" ? grens(w || 10, 1, 60) : grens(w || 60, 1, 300);
+}
+function tekst17(flex2, inst) {
+  const f = inst.functie || "freq";
+  const radio = isRadioFunctie(f);
+  if (!radio && !isSliceFunctie(f)) return null;
+  const L = String(inst.slice || "A").toUpperCase();
+  if (!flex2.verbonden) return { t: (radio ? "Flex" : "Slice " + L) + "\ngeen\nFlex", s: "fout" };
+  if (radio) return radioTekst(flex2, inst, f);
+  const x = flex2.slice(L);
+  const kop = "Slice " + L;
+  if (!x) return { t: kop + "\nniet open", s: "nvt" };
+  const sl = x.sl;
+  if (SLICEAAN[f]) {
+    const [veld, , naam] = SLICEAAN[f];
+    return { t: kop + "\n" + naam, s: f === "opnemen" && isAan(sl[veld]) ? "bezet" : isAan(sl[veld]) ? "aan" : sl[veld] === void 0 ? "nvt" : "uit" };
+  }
+  if (SLICENIV[f]) {
+    const d = SLICENIV[f];
+    return niveauTekst(kop + "\n" + d.n, inst, lees(sl, d), d.aan ? Object.assign({}, d, { aan: { is: isAan(sl[d.aan]) } }) : d);
+  }
+  switch (f) {
+    case "band": {
+      const b = String(inst.band || "20"), r = BANDEN[b], nu = Number(sl.RF_frequency || 0);
+      return { t: kop + "\n" + b + " m", s: r && nu >= r[0] && nu <= r[1] ? "aan" : "uit" };
+    }
+    case "stapop": {
+      const st = getal(inst.waarde) || Number(sl.step || 100);
+      return { t: kop + "\n" + (inst.actie === "neer" ? "\u2212" : "+") + (st >= 1e3 ? st / 1e3 + " kHz" : st + " Hz"), s: "uit" };
+    }
+    case "stap": {
+      const nu = getal(sl.step);
+      return niveauTekst(kop + "\nStap", inst, nu, { e: " Hz" });
+    }
+    case "filter": {
+      const w = getal(inst.waarde);
+      if (!w) return { t: kop + "\nfilter?", s: "fout" };
+      const nu = breedte(sl);
+      return { t: kop + "\n" + (w >= 1e3 ? w / 1e3 + " kHz" : w + " Hz"), s: nu !== null && Math.abs(nu - w) <= 1 ? "aan" : "uit" };
+    }
+    case "filterniv":
+      return niveauTekst(kop + "\nFilter", inst, breedte(sl), FILTERNIV);
+    case "rfgain": {
+      const pan = panVan(flex2, sl);
+      return niveauTekst(kop + "\nRF-gain", inst, pan ? getal(pan.rfgain) : null, rfgainD(pan));
+    }
+    case "daxkan": {
+      const k = String(inst.kanaal || "1");
+      return { t: kop + "\nDAX " + (k === "0" ? "uit" : k), s: String(sl.dax || "0") === k ? "aan" : "uit" };
+    }
+    case "split": {
+      const t = txSlice(flex2);
+      return { t: kop + "\nSplit" + (t && t.i !== x.i ? "\nTX " + t.sl.letter : ""), s: t && t.i !== x.i ? "aan" : "uit" };
+    }
+    case "wissel":
+      return { t: L + " \u21C4 " + (inst.slice2 || "B") + "\nWisselen", s: flex2.slice(inst.slice2 || "B") ? "uit" : "nvt" };
+    case "kopie":
+      return { t: L + " \u2192 " + (inst.slice2 || "B") + "\nKopi\xEBren", s: flex2.slice(inst.slice2 || "B") ? "uit" : "nvt" };
+    case "sluit":
+      return { t: kop + "\nSluiten\n(vasthouden)", s: "uit" };
+  }
+  return null;
+}
+function radioTekst(flex2, inst, f) {
+  if (RADIOAAN[f]) {
+    const [obj, veld, , naam, rood] = RADIOAAN[f];
+    const v = flex2[obj][veld];
+    return { t: naam, s: isAan(v) ? rood ? "bezet" : "aan" : v === void 0 && f !== "inhibit" ? "nvt" : "uit" };
+  }
+  if (RADIONIV[f]) {
+    const d = RADIONIV[f];
+    return niveauTekst(d.n, inst, lees(flex2[d.obj], d), d);
+  }
+  if (zendKnop(f) && !flex2.zenden) return { t: { mox: "MOX", tune: "TUNE", atu: "ATU", cwtekst: "CW", cwmacro: "CW" }[f] + "\nniet vrij-\ngegeven", s: "nvt" };
+  switch (f) {
+    case "mox":
+      return { t: "MOX", s: flex2.tx.mox === "1" || flex2.zendt() && flex2.tx.tune !== "1" ? "bezet" : "uit" };
+    case "tune":
+      return { t: "TUNE" + (flex2.tx.tunepower ? "\n" + flex2.tx.tunepower : ""), s: flex2.tx.tune === "1" ? "bezet" : "uit" };
+    case "atu": {
+      const st = String(flex2.atu.status || "");
+      const w = /IN_PROGRESS/.test(st) ? ["bezig", "bezet"] : /SUCCESS|_OK/.test(st) ? ["OK", "aan"] : /FAIL|ABORT/.test(st) ? ["mislukt", "bezet"] : /BYPASS/.test(st) ? ["bypass", "uit"] : ["", "uit"];
+      return { t: "ATU" + (w[0] ? "\n" + w[0] : ""), s: w[1] };
+    }
+    case "atubypass":
+      return { t: "ATU\nbypass", s: /BYPASS/.test(flex2.atu.status || "") ? "aan" : "uit" };
+    case "allesmute": {
+      const l = Object.values(flex2.slices);
+      return { t: "Alles\nMute", s: !l.length ? "nvt" : l.every((z) => z.audio_mute === "1") ? "bezet" : "uit" };
+    }
+    case "nieuwslice": {
+      const t = tweedeSlice(flex2);
+      if (!t) return { t: "2e slice", s: "nvt" };
+      return { t: "2e slice\n" + (t.extra ? "aan" : "uit"), s: t.extra ? "aan" : "uit" };
+    }
+    case "cwtekst":
+      return { t: inst.naam ? "CW\n" + inst.naam : "CW\n" + (inst.tekst ? String(inst.tekst).slice(0, 10) : "tekst?"), s: inst.tekst ? "uit" : "fout" };
+    case "cwmacro":
+      return { t: "CWX\n" + (inst.naam || "F" + (inst.macro || "1")), s: "uit" };
+    case "cwstop":
+      return { t: "CW\nStop", s: "uit" };
+    case "procstand": {
+      const w = String(inst.proc || "0");
+      return { t: "PROC\n" + PROC[w], s: String(flex2.tx.speech_processor_level) === w ? "aan" : "uit" };
+    }
+    case "micin": {
+      const w = String(inst.micin || "MIC");
+      return { t: "Mic\n" + w, s: String(flex2.tx.mic_selection || "").toUpperCase() === w ? "aan" : "uit" };
+    }
+    case "keyer": {
+      const w = KEYER[inst.keyer || "b"];
+      return { t: "Iambic\n" + w[1], s: flex2.tx.iambic_mode === w[0] ? "aan" : "uit" };
+    }
+    case "tunemode": {
+      const w = inst.tunemode || "single_tone";
+      return { t: "Tune\n" + TUNEMODE[w], s: flex2.tx.tune_mode === w ? "aan" : "uit" };
+    }
+    case "scherpte": {
+      const s = inst.smode || "cw", n = String(inst.sniveau || "2"), o = flex2.scherpte[s] || {};
+      const naam = { voice: "Fonie", cw: "CW", digital: "Digi" }[s];
+      const zelf = o.auto_level === "1";
+      return { t: "Scherpte\n" + naam + " " + (n === "auto" ? "auto" : n), s: (n === "auto" ? zelf : !zelf && o.level === n) ? "aan" : "uit" };
+    }
+    case "geheugen": {
+      const g = flex2.geheugens[inst.geheugen];
+      if (inst.geheugen === void 0 || inst.geheugen === "") return { t: "Geheugen\nkiezen?", s: "fout" };
+      if (!g) return { t: "Geheugen\n" + inst.geheugen + "\nleeg", s: "nvt" };
+      const a = Object.values(flex2.slices).find((z) => z.active === "1");
+      return {
+        t: (inst.naam || geheugenNaam(g, inst.geheugen)) + (g.freq ? "\n" + Number(g.freq).toFixed(3) : ""),
+        s: a && g.freq && Math.abs(Number(a.RF_frequency) - Number(g.freq)) < 5e-4 ? "aan" : "uit"
+      };
+    }
+    case "geheugenop":
+      return { t: "Geheugen\nopslaan\n(vasthouden)", s: "uit" };
+    case "profielop":
+      return { t: "Opslaan\n" + (inst.profiel || "naam?") + "\n(vasthouden)", s: inst.profiel ? "uit" : "fout" };
+  }
+  return null;
+}
+function druk17(flex2, inst) {
+  const f = inst.functie || "freq";
+  if (isRadioFunctie(f)) return radioDruk(flex2, inst, f);
+  if (!isSliceFunctie(f)) return void 0;
+  const x = flex2.slice(inst.slice || "A");
+  if (!x) return false;
+  const i = x.i, sl = x.sl;
+  const zet = (k, v) => flex2.stuur("slice set " + i + " " + k + "=" + v);
+  if (SLICEAAN[f]) {
+    const [veld, cmd] = SLICEAAN[f];
+    if (sl[veld] === void 0) return false;
+    return zet(cmd, bit(sl[veld]));
+  }
+  if (SLICENIV[f]) {
+    const d = SLICENIV[f], v = nieuweWaarde(inst, lees(sl, d), d);
+    if (v === null) return inst.actie === "toon";
+    return zet(d.cmd || d.veld, v);
+  }
+  if (["band", "stapop", "split", "wissel", "kopie", "sluit"].indexOf(f) !== -1 && flex2.zendt()) return false;
+  const vast = sl.lock === "1";
+  switch (f) {
+    case "band": {
+      const b = String(inst.band || "20");
+      if (!BANDEN[b] || !sl.pan || vast) return false;
+      const ok = flex2.stuur("display pan set " + sl.pan + " band=" + b);
+      if (ok) flex2.ververs();
+      return ok;
+    }
+    case "stapop": {
+      const st = Math.abs(getal(inst.waarde) || Number(sl.step || 100)), nu = Number(sl.RF_frequency || 0);
+      if (!nu || vast) return false;
+      const n = nu + (inst.actie === "neer" ? -st : st) / 1e6;
+      return n >= 0.03 && n <= 54 && flex2.stuur("slice tune " + i + " " + mhz(n));
+    }
+    case "stap": {
+      if (inst.actie === "toon") return true;
+      if (inst.actie === "vast") {
+        const w2 = getal(inst.waarde);
+        return !!w2 && w2 >= 1 && zet("step", Math.round(w2));
+      }
+      const l = stapLijst(sl), nu = Number(sl.step || 0);
+      const w = inst.actie === "neer" ? l.filter((z) => z < nu).pop() : l.find((z) => z > nu);
+      return w ? zet("step", w) : false;
+    }
+    case "filter":
+    case "filterniv": {
+      const w = f === "filter" ? getal(inst.waarde) : nieuweWaarde(inst, breedte(sl), FILTERNIV);
+      if (!w) return f === "filterniv" && inst.actie === "toon";
+      const r = filterVoor(sl, grens(w, FILTERNIV.lo, FILTERNIV.hi));
+      return !!r && flex2.stuur("filt " + i + " " + r[0] + " " + r[1]);
+    }
+    case "rfgain": {
+      const pan = panVan(flex2, sl);
+      if (!pan) return false;
+      const v = nieuweWaarde(inst, getal(pan.rfgain), rfgainD(pan));
+      if (v === null) return inst.actie === "toon";
+      return flex2.stuur("display pan set " + String(sl.pan).toLowerCase() + " rfgain=" + v);
+    }
+    case "daxkan":
+      return zet("dax", String(inst.kanaal || "1"));
+    case "split":
+      return split(flex2, inst, x);
+    case "wissel":
+    case "kopie": {
+      const y = flex2.slice(inst.slice2 || "B");
+      if (!y || y.i === i || y.sl.lock === "1" || f === "wissel" && vast) return false;
+      const a = Object.assign({}, sl), b = Object.assign({}, y.sl);
+      const naar = (j, o) => {
+        flex2.stuur("slice tune " + j + " " + mhz(o.RF_frequency));
+        flex2.stuur("slice set " + j + " mode=" + o.mode);
+        if (o.filter_lo !== void 0 && o.filter_hi !== void 0) flex2.stuur("filt " + j + " " + o.filter_lo + " " + o.filter_hi);
+      };
+      if (f === "wissel") naar(i, b);
+      naar(y.i, a);
+      flex2.ververs();
+      return true;
+    }
+    case "sluit": {
+      const ok = flex2.stuur("slice remove " + i);
+      if (ok) flex2.ververs();
+      return ok;
+    }
+  }
+  return false;
+}
+var splitSlices = /* @__PURE__ */ new Set();
+function split(flex2, inst, x) {
+  const t = txSlice(flex2);
+  if (t && t.i !== x.i) {
+    const eigen = splitSlices.has(t.i);
+    return flex2.stuur("slice set " + x.i + " tx=1", (code) => {
+      if (code !== 0) return;
+      if (eigen) {
+        splitSlices.delete(t.i);
+        flex2.stuur("slice remove " + t.i);
+      }
+      flex2.ververs();
+    });
+  }
+  const sl = x.sl;
+  if (!t || !sl.pan) return false;
+  const op = getal(inst.waarde);
+  const khz = op !== null ? op : /^CW/.test(sl.mode || "") ? 1 : 5;
+  const fr = mhz(Number(sl.RF_frequency) + khz / 1e3);
+  return flex2.stuur("slice create pan=" + sl.pan + " freq=" + fr + " mode=" + sl.mode, (code, tekst) => {
+    const j = (/^\s*(\d+)/.exec(tekst || "") || [])[1];
+    if (code !== 0 || j === void 0) return;
+    splitSlices.add(j);
+    flex2.stuur("slice tune " + j + " " + fr);
+    flex2.stuur("slice set " + j + " mode=" + sl.mode);
+    if (sl.txant) flex2.stuur("slice set " + j + " txant=" + sl.txant, (c2) => {
+      if (c2 === 0) flex2.stuur("slice set " + j + " tx=1");
+    });
+    flex2.ververs();
+  });
+}
+function radioDruk(flex2, inst, f) {
+  if (RADIOAAN[f]) {
+    const [obj, veld, cmd] = RADIOAAN[f], n = bit(flex2[obj][veld]);
+    if (f === "inhibit" && n && flex2.eigenTx) flex2.zendStop("TX geblokkeerd");
+    return flex2.stuur(cmd + (f === "autosave" ? n ? "on" : "off" : n));
+  }
+  if (RADIONIV[f]) {
+    const d = RADIONIV[f], v = nieuweWaarde(inst, lees(flex2[d.obj], d), d);
+    if (v === null) return inst.actie === "toon";
+    if (f === "txlaag" || f === "txhoog") {
+      const lo = f === "txlaag" ? v : Number(flex2.tx.lo), hi = f === "txhoog" ? v : Number(flex2.tx.hi);
+      return lo < hi && flex2.stuur("transmit set filter_low=" + lo + " filter_high=" + hi);
+    }
+    return flex2.stuur(d.cmd + v);
+  }
+  if (f === "mox" && (flex2.tx.mox === "1" || flex2.zendt() && flex2.tx.tune !== "1")) return flex2.zendStop("knop") || flex2.zendUit("mox");
+  if (f === "tune" && flex2.tx.tune === "1") return flex2.zendStop("knop") || flex2.zendUit("tune");
+  if (zendKnop(f) && !flex2.zenden) return false;
+  const cwKlaar = () => {
+    const t = txSlice(flex2);
+    return !!t && /^CW/.test(t.sl.mode || "") && flex2.tx.inhibit !== "1";
+  };
+  switch (f) {
+    case "mox":
+    case "tune":
+      return flex2.zendStart(f, zendTijd(inst, f));
+    case "atu":
+      return !flex2.zendt() && flex2.tx.inhibit !== "1" && !!txSlice(flex2) && flex2.stuur("atu start");
+    case "atubypass":
+      return !flex2.zendt() && flex2.stuur("atu bypass");
+    case "allesmute": {
+      const l = Object.keys(flex2.slices);
+      const v = l.every((i) => flex2.slices[i].audio_mute === "1") ? 0 : 1;
+      return l.length > 0 && l.every((i) => flex2.stuur("slice set " + i + " audio_mute=" + v));
+    }
+    case "nieuwslice": {
+      const t = tweedeSlice(flex2);
+      if (!t) return false;
+      if (t.extra) {
+        if (t.extra.sl.tx === "1" || flex2.zendt()) return false;
+        return flex2.stuur("slice remove " + t.extra.i, () => flex2.ververs());
+      }
+      return flex2.stuur("slice create pan=" + t.a.sl.pan + " freq=" + mhz(Number(t.a.sl.RF_frequency) + 1e-3) + " mode=" + t.a.sl.mode, () => flex2.ververs());
+    }
+    case "cwtekst": {
+      const t = String(inst.tekst || "").toUpperCase().replace(/[^A-Z0-9 .,?/=+\-:()@'!&;_$]/g, "").trim();
+      return !!t && cwKlaar() && flex2.stuur('cwx send "' + t.replace(/ /g, "\x7F") + '"');
+    }
+    case "cwmacro":
+      return cwKlaar() && flex2.stuur("cwx macro send " + grens(parseInt(inst.macro || "1", 10) || 1, 1, 12));
+    case "cwstop":
+      return flex2.stuur("cwx clear");
+    case "procstand":
+      return flex2.stuur("transmit set speech_processor_level=" + (inst.proc || "0"));
+    case "micin":
+      return flex2.stuur("mic input " + (inst.micin || "MIC"));
+    case "keyer":
+      return flex2.stuur("cw mode " + KEYER[inst.keyer || "b"][0]);
+    case "tunemode":
+      return flex2.stuur("transmit set tune_mode=" + (inst.tunemode || "single_tone"));
+    case "scherpte": {
+      const s = inst.smode || "cw", n = String(inst.sniveau || "2");
+      return flex2.stuur("radio filter_sharpness " + s + (n === "auto" ? " auto_level=1" : " auto_level=0")) && (n === "auto" || flex2.stuur("radio filter_sharpness " + s + " level=" + n));
+    }
+    case "geheugen": {
+      if (!flex2.geheugens[inst.geheugen] || flex2.zendt()) return false;
+      const ok = flex2.stuur("memory apply " + inst.geheugen);
+      if (ok) flex2.ververs();
+      return ok;
+    }
+    case "geheugenop":
+      return flex2.stuur("memory create");
+    case "profielop": {
+      const n = String(inst.profiel || "").replace(/["*]/g, "").trim(), t = inst.ptype || "global";
+      return !!n && flex2.stuur("profile " + (t === "tx" ? "transmit" : t) + ' save "' + n + '"');
+    }
+  }
+  return false;
+}
+
+// src/flex.js
 var STANDAARD_FLEX = "192.168.178.210";
 var SLICEVELD = [
   "RF_frequency",
@@ -3898,7 +4462,43 @@ var SLICEVELD = [
   "rit_freq",
   "xit_on",
   "xit_freq",
-  "lock"
+  "lock",
+  // sinds 1.7
+  "pan",
+  "client_handle",
+  "filter_lo",
+  "filter_hi",
+  "step",
+  "step_list",
+  "audio_level",
+  "audio_pan",
+  "agc_threshold",
+  "nb_level",
+  "nr_level",
+  "anf_level",
+  "apf_level",
+  "wnb_level",
+  "squelch_level",
+  "nrl",
+  "nrl_level",
+  "nrs",
+  "nrs_level",
+  "nrf",
+  "rnn",
+  "anfl",
+  "anfl_level",
+  "anft",
+  "lms_nr_level",
+  "lms_anf_level",
+  "speex_nr_level",
+  "esc",
+  "esc_gain",
+  "esc_phase_shift",
+  "dax",
+  "record",
+  "play",
+  "digu_offset",
+  "digl_offset"
 ];
 function kv(tekst, doel) {
   String(tekst).split(" ").forEach((x) => {
@@ -3906,7 +4506,7 @@ function kv(tekst, doel) {
     if (i > 0) doel[x.slice(0, i)] = x.slice(i + 1);
   });
 }
-var SLICEAAN = {
+var SLICEAAN2 = {
   nb: ["nb", "NB"],
   nr: ["nr", "NR"],
   anf: ["anf", "ANF"],
@@ -3942,6 +4542,27 @@ var Flex = class {
     this.laatsteData = 0;
     this.logF = {};
     this.open = {};
+    this.zenden = false;
+    this.eigenTx = null;
+    this.stopT = null;
+    this.verversT = [];
+    this.leeg();
+  }
+  // alles wat bij een nieuwe verbinding opnieuw van de radio komt
+  leeg() {
+    this.slices = {};
+    this.tx = {};
+    this.amp = null;
+    this.radio = {};
+    this.scherpte = {};
+    this.atu = {};
+    this.apd = {};
+    this.interlock = {};
+    this.pans = {};
+    this.geheugens = {};
+    this.clients = {};
+    this.gebonden = "";
+    this.antwoord = {};
   }
   zetAdres(a) {
     a = String(a || "").trim().replace(/^https?:\/\//i, "").replace(/[:/].*$/, "") || STANDAARD_FLEX;
@@ -3953,7 +4574,7 @@ var Flex = class {
   nodig(ja) {
     this.wil = ja;
     if (ja && !this.sock) this.start();
-    if (!ja) this.stop();
+    if (!ja && !this.eigenTx) this.stop();
   }
   start() {
     clearTimeout(this.timer);
@@ -3964,9 +4585,7 @@ var Flex = class {
     sock.on("connect", () => {
       this.verbonden = true;
       this.buf = "";
-      this.slices = {};
-      this.tx = {};
-      this.amp = null;
+      this.leeg();
       this.laatsteData = Date.now();
       this.logF = {};
       this.open = {};
@@ -3989,6 +4608,11 @@ var Flex = class {
         "sub tx all",
         "sub amplifier all",
         "sub radio all",
+        "sub pan all",
+        "sub atu all",
+        "sub apd all",
+        "sub client all",
+        "sub memories all",
         "profile global info",
         "profile tx info",
         "profile mic info"
@@ -4015,9 +4639,8 @@ var Flex = class {
       this.log("Flex verbinding gesloten");
       this.sock = null;
       this.verbonden = false;
-      this.slices = {};
-      this.tx = {};
-      this.amp = null;
+      this.leeg();
+      this.eigenTxKlaar();
       this.opWijziging();
       if (this.wil) this.timer = setTimeout(() => this.start(), 5e3);
     });
@@ -4029,16 +4652,91 @@ var Flex = class {
     if (this.wil) this.start();
   }
   stop() {
+    this.zendStop("verbinding sluit");
+    this.eigenTxKlaar();
     clearTimeout(this.timer);
     clearInterval(this.waakhond);
+    this.verversT.forEach(clearTimeout);
     const s = this.sock;
     this.sock = null;
     this.verbonden = false;
-    this.slices = {};
-    if (s) s.destroy();
+    this.leeg();
+    if (s) {
+      s.end();
+      setTimeout(() => s.destroy(), 300);
+    }
   }
-  stuur(cmd) {
+  // ------------------------------------------------------------ zenden
+  zendt() {
+    return this.tx.mox === "1" || this.tx.tune === "1" || /^(TRANSMITTING|PTT_REQUESTED)$/.test(this.interlock.state || "") || /IN_PROGRESS/.test(this.atu.status || "");
+  }
+  // MOX of TUNE aan, met automatische stop na sec seconden
+  zendStart(soort, sec) {
+    if (!this.zenden || !this.verbonden || this.eigenTx || this.zendt() || this.tx.inhibit === "1") return false;
+    if (!Object.values(this.slices).some((x) => x.tx === "1")) return false;
+    const cmd = soort === "tune" ? "transmit tune 1" : "xmit 1";
+    this.eigenTx = { soort, tot: Date.now() + sec * 1e3 };
+    this.stopT = setTimeout(() => this.zendStop("tijd om"), sec * 1e3);
+    this.log("zenden aan:", cmd, "max", sec, "s");
+    return this.stuur(cmd, (code) => {
+      if (code !== 0) {
+        this.eigenTxKlaar();
+        this.opWijziging();
+      }
+    });
+  }
+  // zet uit wat wij zelf aanzetten; geeft true als er iets uit te zetten was
+  zendStop(reden) {
+    const e = this.eigenTx;
+    if (!e) return false;
+    this.log("zenden uit:", e.soort, reden || "");
+    this.zendUit(e.soort);
+    this.eigenTxKlaar();
+    return true;
+  }
+  zendUit(soort) {
+    const cmd = soort === "tune" ? "transmit tune 0" : "xmit 0";
+    let n = 0;
+    const zeg = () => {
+      let klaar = false;
+      this.stuur(cmd, (code) => {
+        if (code === 0) klaar = true;
+      });
+      if (++n < 5) setTimeout(() => {
+        if (!klaar && this.verbonden && !this.eigenTx) zeg();
+      }, 500);
+    };
+    zeg();
+    return true;
+  }
+  eigenTxKlaar() {
+    clearTimeout(this.stopT);
+    this.eigenTx = null;
+    if (!this.wil && this.sock) setTimeout(() => {
+      if (!this.wil && !this.eigenTx) this.stop();
+    }, 1e3);
+  }
+  // volledige stand opnieuw opvragen: na band, profiel, geheugen enz. veranderen dingen
+  // die de radio niet vanzelf aan ons terugmeldt
+  ververs() {
+    this.verversT.forEach(clearTimeout);
+    this.verversT = [400, 1500].map((ms) => setTimeout(() => {
+      this.stuur("sub slice all");
+      this.stuur("sub tx all");
+    }, ms));
+  }
+  // een GUI-programma (SmartSDR, AetherSDR) volgen, zoals de API het aanraadt
+  bind() {
+    const h = Object.keys(this.clients).filter((x) => this.clients[x].client_id);
+    if (this.gebonden && h.some((x) => this.clients[x].client_id === this.gebonden)) return;
+    const kies = h.find((x) => this.clients[x].local_ptt === "1") || h[0];
+    this.gebonden = kies ? this.clients[kies].client_id : "";
+    if (kies) this.stuur("client bind client_id=" + this.gebonden);
+  }
+  // klaar: optioneel, krijgt (code, tekst) van het antwoord
+  stuur(cmd, klaar) {
     if (!this.sock || !this.verbonden) return false;
+    if (klaar) this.antwoord[this.seq] = klaar;
     if (cmd !== "ping") this.open[this.seq] = cmd;
     this.sock.write("C" + this.seq++ + "|" + cmd + "\n");
     return true;
@@ -4050,8 +4748,12 @@ var Flex = class {
       if (!m) return;
       const cmd = this.open[m[1]];
       delete this.open[m[1]];
-      if (parseInt(m[2], 16) !== 0) this.log("Flex weigert opdracht", m[1], m[2], m[3]);
+      const code = parseInt(m[2], 16);
+      if (code !== 0) this.log("Flex weigert opdracht", cmd || m[1], m[2], m[3]);
       else if (cmd) this.eigen(cmd);
+      const klaar = this.antwoord[m[1]];
+      delete this.antwoord[m[1]];
+      if (klaar) klaar(code, m[3]);
       return;
     }
     if (line[0] !== "S") return;
@@ -4064,7 +4766,11 @@ var Flex = class {
       this.opWijziging();
       return;
     }
-    const tr = /^transmit\s+(.*)$/.exec(s);
+    if (this.regel17(s)) {
+      this.opWijziging();
+      return;
+    }
+    const tr = /^transmit\s+(?!band )(.*)$/.exec(s);
     if (tr) {
       kv(tr[1], this.tx);
       this.opWijziging();
@@ -4108,6 +4814,67 @@ var Flex = class {
     if (sl.in_use === "0") delete this.slices[r[1]];
     this.opWijziging();
   }
+  // statusregels die sinds 1.7 gevolgd worden
+  regel17(s) {
+    let m;
+    if (m = /^interlock\s+(?!band )(.*)$/.exec(s)) {
+      const was = /^(PTT_REQUESTED|TRANSMITTING|UNKEY_REQUESTED)$/.test(this.interlock.state || "");
+      kv(m[1], this.interlock);
+      if (was && this.eigenTx && /^(READY|RECEIVE|NOT_READY|TIMEOUT|TX_FAULT)$/.test(this.interlock.state || "")) {
+        this.tx.mox = "0";
+        this.tx.tune = "0";
+        this.eigenTxKlaar();
+      }
+      return true;
+    }
+    if (m = /^radio filter_sharpness\s+(\w+)\s+(.*)$/i.exec(s)) {
+      kv(m[2], this.scherpte[m[1].toLowerCase()] = this.scherpte[m[1].toLowerCase()] || {});
+      return true;
+    }
+    if (m = /^radio\s+(\w+=.*)$/.exec(s)) {
+      kv(m[1], this.radio);
+      return true;
+    }
+    if (m = /^atu\s+(.*)$/.exec(s)) {
+      kv(m[1], this.atu);
+      return true;
+    }
+    if (m = /^apd\s+(\w+=.*)$/.exec(s)) {
+      kv(m[1], this.apd);
+      return true;
+    }
+    if (m = /^display pan\s+(0x[0-9a-f]+)\s*(.*)$/i.exec(s)) {
+      const id = m[1].toLowerCase();
+      if (/^removed\b/.test(m[2])) {
+        delete this.pans[id];
+        return true;
+      }
+      const nieuw = !this.pans[id];
+      kv(m[2], this.pans[id] = this.pans[id] || {});
+      if (nieuw) this.stuur("display pan rfgain_info " + id, (code, t) => {
+        const w = String(t || "").split(",").map(Number);
+        if (code === 0 && w.length >= 3 && w.every(Number.isFinite) && this.pans[id]) this.pans[id].rfgainbereik = w.slice(0, 3);
+      });
+      return true;
+    }
+    if (m = /^memory\s+(\d+)\s*(.*)$/.exec(s)) {
+      if (/^removed\b/.test(m[2])) {
+        delete this.geheugens[m[1]];
+        return true;
+      }
+      const g = this.geheugens[m[1]] = this.geheugens[m[1]] || {};
+      kv(m[2], g);
+      for (const k of ["name", "group", "owner"]) if (g[k]) g[k] = g[k].replace(/\x7f/g, " ").trim();
+      return true;
+    }
+    if (m = /^client\s+(0x[0-9a-f]+)\s+(\w+)\s*(.*)$/i.exec(s)) {
+      if (m[2] === "disconnected") delete this.clients[m[1]];
+      else kv(m[3], this.clients[m[1]] = this.clients[m[1]] || {});
+      this.bind();
+      return true;
+    }
+    return false;
+  }
   // De Flex stuurt geen statusmelding terug naar de client die de wijziging zelf deed.
   // Na een geslaagde eigen opdracht passen we de status daarom zelf aan.
   eigen(cmd) {
@@ -4117,7 +4884,13 @@ var Flex = class {
     } else if ((m = /^slice set (\d+) (.*)$/.exec(cmd)) && this.slices[m[1]]) {
       const d = {};
       kv(m[2], d);
-      for (const k of Object.keys(d)) if (SLICEVELD.indexOf(k) !== -1) this.slices[m[1]][k] = d[k];
+      for (const k of Object.keys(d)) {
+        const veld = EIGENVELD["slice " + k] || k;
+        if (SLICEVELD.indexOf(veld) !== -1) this.slices[m[1]][veld] = d[k];
+        if (k === "tx" && d[k] === "1") {
+          for (const j of Object.keys(this.slices)) if (j !== m[1]) this.slices[j].tx = "0";
+        }
+      }
     } else if ((m = /^slice (lock|unlock) (\d+)/.exec(cmd)) && this.slices[m[2]]) {
       this.slices[m[2]].lock = m[1] === "lock" ? "1" : "0";
     } else if (m = /^cw break_in ([01])/.exec(cmd)) {
@@ -4125,7 +4898,32 @@ var Flex = class {
     } else if (m = /^profile (global|tx|mic) load "(.*)"$/.exec(cmd)) {
       this.profielen[m[1]].current = m[2];
     } else if (m = /^transmit set (.*)$/.exec(cmd)) {
-      kv(m[1], this.tx);
+      const d = {};
+      kv(m[1], d);
+      for (const k of Object.keys(d)) this.tx[EIGENVELD["transmit " + k] || k] = d[k];
+    } else if (m = /^(xmit|transmit tune) ([01])$/.exec(cmd)) {
+      this.tx[m[1] === "xmit" ? "mox" : "tune"] = m[2];
+    } else if (m = /^(cw|mic) (\w+) (\S+)$/.exec(cmd)) {
+      this.tx[EIGENVELD[m[1] + " " + m[2]] || m[2]] = m[3];
+    } else if (m = /^mixer (lineout|headphone) (gain|mute) (\d+)$/.exec(cmd)) {
+      this.radio[m[1] + "_" + m[2]] = m[3];
+    } else if (m = /^radio set (.*)$/.exec(cmd)) {
+      kv(m[1], this.radio);
+    } else if (m = /^radio filter_sharpness (\w+) (.*)$/.exec(cmd)) {
+      kv(m[2], this.scherpte[m[1]] = this.scherpte[m[1]] || {});
+    } else if (m = /^profile autosave (on|off)$/.exec(cmd)) {
+      this.radio.auto_save = m[1] === "on" ? "1" : "0";
+    } else if (m = /^atu set (.*)$/.exec(cmd)) {
+      kv(m[1], this.atu);
+    } else if (cmd === "atu bypass") {
+      this.atu.status = "TUNE_BYPASS";
+    } else if (m = /^apd (enable=.*)$/.exec(cmd)) {
+      kv(m[1], this.apd);
+    } else if ((m = /^filt (\d+) (-?\d+) (-?\d+)$/.exec(cmd)) && this.slices[m[1]]) {
+      this.slices[m[1]].filter_lo = m[2];
+      this.slices[m[1]].filter_hi = m[3];
+    } else if ((m = /^display pan set (\S+) (.*)$/.exec(cmd)) && this.pans[m[1]]) {
+      kv(m[2], this.pans[m[1]]);
     } else if ((m = /^amplifier set (\S+) (.*)$/.exec(cmd)) && this.amp && this.amp.handle === m[1]) {
       kv(m[2], this.amp);
     } else return;
@@ -4143,6 +4941,8 @@ var Flex = class {
 function flexTekst(flex2, inst) {
   const f = inst.functie || "freq";
   const L = String(inst.slice || "A").toUpperCase();
+  const nieuw = tekst17(flex2, inst);
+  if (nieuw) return nieuw;
   if (!flex2.verbonden) return { t: (RADIOFUNCTIE.indexOf(f) !== -1 ? "Flex" : "Slice " + L) + "\ngeen\nFlex", s: "fout" };
   if (TXAAN[f]) {
     const [veld, , naam] = TXAAN[f];
@@ -4172,8 +4972,8 @@ function flexTekst(flex2, inst) {
   const sl = x.sl;
   switch (f) {
     case "freq": {
-      const mhz = Number(sl.RF_frequency || 0);
-      const txt = mhz ? mhz.toFixed(3) : "\u2014";
+      const mhz2 = Number(sl.RF_frequency || 0);
+      const txt = mhz2 ? mhz2.toFixed(3) : "\u2014";
       return {
         t: "Slice " + L + (sl.tx === "1" ? " TX" : "") + "\n" + txt + "\n" + (sl.mode || ""),
         s: sl.active === "1" ? "focus" : "info"
@@ -4218,12 +5018,15 @@ function flexTekst(flex2, inst) {
       return { t: kop + "\n" + fmtKhz(khz) + (inst.mode ? "\n" + String(inst.mode).toUpperCase() : ""), s: aan ? "aan" : "uit" };
     }
   }
-  if (SLICEAAN[f]) return { t: "Slice " + L + "\n" + SLICEAAN[f][1], s: sl[SLICEAAN[f][0]] === "1" ? "aan" : "uit" };
+  if (SLICEAAN2[f]) return { t: "Slice " + L + "\n" + SLICEAAN2[f][1], s: sl[SLICEAAN2[f][0]] === "1" ? "aan" : "uit" };
   return { t: "functie?\n" + f, s: "fout" };
 }
 function flexDruk(flex2, inst) {
   const f = inst.functie || "freq";
   if (!flex2.verbonden) return false;
+  const nieuw = druk17(flex2, inst);
+  if (nieuw !== void 0) return nieuw;
+  if (["txant", "rxant", "tx", "profiel", "afstemmen"].indexOf(f) !== -1 && flex2.zendt()) return false;
   if (TXAAN[f]) {
     const [veld, cmd] = TXAAN[f];
     return flex2.stuur(cmd + (flex2.tx[veld] === "1" ? 0 : 1));
@@ -4231,7 +5034,7 @@ function flexDruk(flex2, inst) {
   if (f === "pgxl") return !!flex2.amp && flex2.stuur("amplifier set " + flex2.amp.handle + " operate=" + (flex2.amp.operate === "1" ? 0 : 1));
   if (f === "profiel") {
     const naam = String(inst.profiel || "").replace(/"/g, "");
-    return !!naam && flex2.stuur("profile " + (inst.ptype || "global") + ' load "' + naam + '"');
+    return !!naam && flex2.stuur("profile " + (inst.ptype || "global") + ' load "' + naam + '"', () => flex2.ververs());
   }
   const x = flex2.slice(inst.slice || "A");
   if (!flex2.verbonden || !x) return false;
@@ -4253,7 +5056,9 @@ function flexDruk(flex2, inst) {
       const a = String(inst.ant || "ANT1").toUpperCase();
       const lijst = String((f === "rxant" ? sl.ant_list : sl.tx_ant_list) || "");
       if (lijst && lijst.split(",").indexOf(a) === -1) return false;
-      return flex2.stuur("slice set " + i + " " + f + "=" + a);
+      const terug = String(inst.terug || "").toUpperCase();
+      const doel = f === "rxant" && terug && sl.rxant === a ? terug : a;
+      return flex2.stuur("slice set " + i + " " + f + "=" + doel);
     }
     case "agc":
       return flex2.stuur("slice set " + i + " agc_mode=" + String(inst.agc || "fast").toLowerCase());
@@ -4269,8 +5074,8 @@ function flexDruk(flex2, inst) {
       return ok;
     }
   }
-  if (SLICEAAN[f]) {
-    const veld = SLICEAAN[f][0];
+  if (SLICEAAN2[f]) {
+    const veld = SLICEAAN2[f][0];
     return flex2.stuur("slice set " + i + " " + veld + "=" + (sl[veld] === "1" ? 0 : 1));
   }
   return false;
@@ -4310,7 +5115,16 @@ ws.on("open", () => {
   send({ event: "getGlobalSettings", context: arg.pluginUUID });
   log("verbonden met Stream Deck");
 });
-ws.on("close", () => process.exit(0));
+var sluit = false;
+function einde() {
+  if (sluit) return;
+  sluit = true;
+  const bezigMetZenden = flex.zendStop("Stream Deck gesloten");
+  setTimeout(() => process.exit(0), bezigMetZenden ? 400 : 0);
+}
+ws.on("close", einde);
+process.on("SIGTERM", einde);
+process.on("SIGINT", einde);
 ws.on("message", (data) => {
   let m;
   try {
@@ -4324,6 +5138,9 @@ ws.on("message", (data) => {
     case "didReceiveGlobalSettings":
       adres = schoonAdres(settings.adres) || STANDAARD_ADRES;
       flex.zetAdres(settings.flex);
+      flex.zenden = settings.zenden === true;
+      zetKleuren(settings);
+      tekenFlex();
       break;
     case "willAppear":
       if (m.action === FLEXACTION) {
@@ -4332,12 +5149,13 @@ ws.on("message", (data) => {
         tekenFlex();
         break;
       }
-      knoppen.set(ctx, { pad: schoonPad(settings.pad), laatste: "" });
+      knoppen.set(ctx, { pad: schoonPad(settings.pad), s: settings, laatste: "" });
       teken(ctx, { t: "\u2026", s: "nvt" });
       vraag();
       break;
     case "willDisappear":
       knoppen.delete(ctx);
+      los(ctx);
       if (flexKnoppen.delete(ctx)) flex.nodig(flexKnoppen.size > 0);
       break;
     case "didReceiveSettings": {
@@ -4351,12 +5169,19 @@ ws.on("message", (data) => {
       const k = knoppen.get(ctx);
       if (k) {
         k.pad = schoonPad(settings.pad);
+        k.s = settings;
         k.laatste = "";
       }
       vraag();
       break;
     }
     case "sendToPlugin":
+      if (m.payload && m.payload.kleuren) zetKleuren(m.payload.kleuren);
+      if (m.payload && typeof m.payload.zenden === "boolean") {
+        flex.zenden = m.payload.zenden;
+        if (!flex.zenden) flex.zendStop("zendknoppen uitgezet");
+        tekenFlex();
+      }
       if (m.payload && typeof m.payload.flex === "string") flex.zetAdres(m.payload.flex);
       if (m.payload && typeof m.payload.adres === "string") {
         adres = schoonAdres(m.payload.adres) || STANDAARD_ADRES;
@@ -4367,18 +5192,50 @@ ws.on("message", (data) => {
       if (flexKnoppen.has(ctx)) {
         const pl = {};
         for (const t of Object.keys(flex.profielen)) pl[t] = flex.profielen[t].list;
-        send({ event: "sendToPropertyInspector", action: FLEXACTION, context: ctx, payload: { profielen: pl } });
+        send({ event: "sendToPropertyInspector", action: FLEXACTION, context: ctx, payload: Object.assign({ profielen: pl }, flexGegevens(flex)) });
       }
       break;
     case "keyDown":
       if (flexKnoppen.has(ctx)) {
-        if (!flexDruk(flex, flexKnoppen.get(ctx).s)) send({ event: "showAlert", context: ctx });
+        flexIn(ctx);
         break;
       }
       druk(ctx);
       break;
+    case "keyUp":
+      los(ctx);
+      break;
   }
 });
+var ingedrukt = /* @__PURE__ */ new Map();
+function flexIn(ctx) {
+  los(ctx);
+  const doe = () => {
+    const k = flexKnoppen.get(ctx);
+    if (!k) return false;
+    const ok = flexDruk(flex, k.s);
+    if (!ok) send({ event: "showAlert", context: ctx });
+    return ok;
+  };
+  const inst = flexKnoppen.get(ctx).s;
+  if (vasthouden(inst)) {
+    ingedrukt.set(ctx, setTimeout(() => {
+      ingedrukt.delete(ctx);
+      if (doe()) send({ event: "showOk", context: ctx });
+    }, 800));
+    return;
+  }
+  if (!doe() || !herhaalt(inst)) return;
+  const nog = () => {
+    if (doe()) ingedrukt.set(ctx, setTimeout(nog, 130));
+    else ingedrukt.delete(ctx);
+  };
+  ingedrukt.set(ctx, setTimeout(nog, 450));
+}
+function los(ctx) {
+  clearTimeout(ingedrukt.get(ctx));
+  ingedrukt.delete(ctx);
+}
 function schoonPad(p) {
   p = String(p || "").trim();
   if (!p) return "";
@@ -4477,9 +5334,40 @@ function kleur(pad, s) {
       return { bg: g.uit, fg: "#ffffff" };
   }
 }
+var HEX = /^#[0-9a-f]{6}$/i;
+var alleKleuren = { kleurAan: "", kleurUit: "" };
+function zetKleuren(g) {
+  const n = { kleurAan: HEX.test(g.kleurAan || "") ? g.kleurAan : "", kleurUit: HEX.test(g.kleurUit || "") ? g.kleurUit : "" };
+  if (n.kleurAan === alleKleuren.kleurAan && n.kleurUit === alleKleuren.kleurUit) return;
+  alleKleuren = n;
+  for (const k of knoppen.values()) k.laatste = "";
+  for (const k of flexKnoppen.values()) k.laatste = "";
+  tekenFlex();
+  vraag();
+}
+function eigenKleuren(st) {
+  st = st || {};
+  return {
+    aan: HEX.test(st.kleurAan || "") ? st.kleurAan : alleKleuren.kleurAan,
+    uit: HEX.test(st.kleurUit || "") ? st.kleurUit : alleKleuren.kleurUit
+  };
+}
+function tekstOp(bg) {
+  const n = parseInt(bg.slice(1), 16);
+  const l = (0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255;
+  return l > 0.6 ? "#111111" : "#ffffff";
+}
 var esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-function svg(pad, d) {
+function svg(pad, d, eigen) {
   const c = kleur(pad, d.s);
+  if (eigen) {
+    const uit = ["aan", "bezet", "nvt", "fout", "focus", "info"].indexOf(d.s) === -1;
+    const bg = d.s === "aan" ? eigen.aan : uit ? eigen.uit : "";
+    if (bg) {
+      c.bg = bg;
+      c.fg = tekstOp(bg);
+    }
+  }
   const regels = String(d.t || "").split("\n").slice(0, 5);
   const n = regels.length;
   const fs = n <= 2 ? 30 : n === 3 ? 26 : n === 4 ? 22 : 19;
@@ -4493,7 +5381,7 @@ function svg(pad, d) {
 function teken(ctx, d) {
   const k = knoppen.get(ctx);
   if (!k) return;
-  const beeld = svg(k.pad, d);
+  const beeld = svg(k.pad, d, eigenKleuren(k.s));
   if (beeld === k.laatste) return;
   k.laatste = beeld;
   send({
@@ -4506,8 +5394,8 @@ function tekenFlex() {
   for (const [ctx, k] of flexKnoppen) {
     const d = flexTekst(flex, k.s);
     const f = k.s.functie || "freq";
-    const pad = f === "profiel" ? "/profiel/x" : RADIOFUNCTIE.indexOf(f) !== -1 ? "/auto" : String(k.s.slice || "A").toUpperCase() === "B" ? "/r2/x" : "/r1/x";
-    const beeld = svg(pad, d);
+    const pad = f === "profiel" ? "/profiel/x" : RADIOFUNCTIE.indexOf(f) !== -1 || isRadioFunctie(f) ? "/auto" : String(k.s.slice || "A").toUpperCase() === "B" ? "/r2/x" : "/r1/x";
+    const beeld = svg(pad, d, eigenKleuren(k.s));
     if (beeld === k.laatste) continue;
     k.laatste = beeld;
     send({

@@ -9,42 +9,19 @@
   .rij label { width: 110px; color: #a8a8a8; text-align: right; padding-right: 10px; }
   .rij select, .rij input { flex: 1; background: #3d3d3d; color: #e8e8e8; border: 1px solid #555; border-radius: 3px; padding: 4px 6px; font-size: 12px; }
   .uitleg { color: #8a8a8a; font-size: 11px; margin: 10px 0 0 120px; line-height: 1.4; }
+  .kop { color: #c8c8c8; font-weight: 600; margin: 14px 0 4px 120px; }
+  .rij input.kleur { flex: 0 0 52px; height: 26px; padding: 1px 2px; }
+  .rij input[type=checkbox] { flex: 0 0 auto; margin: 0 8px 0 0; }
+  .rij .naast { flex: 1; }
+  .rij button { background: #3d3d3d; color: #e8e8e8; border: 1px solid #555; border-radius: 3px; padding: 4px 8px; font-size: 12px; cursor: pointer; }
+  .rij button.klein { margin-left: 6px; padding: 3px 8px; }
+  .rij button:hover { background: #4a4a4a; }
+  .let { color: #ffb454; }
 </style>
 </head>
 <body>
   <div class="rij"><label for="functie">Functie</label>
-    <select id="functie">
-      <optgroup label="Slice">
-        <option value="freq">Frequentie tonen (drukken = actief)</option>
-        <option value="afstemmen">Frequentie afstemmen (voorkeur)</option>
-        <option value="tx">TX-slice kiezen</option>
-        <option value="actief">Actieve slice kiezen</option>
-        <option value="mode">Mode kiezen</option>
-        <option value="mute">Mute aan/uit</option>
-        <option value="diversity">Diversity aan/uit</option>
-        <option value="rxant">RX-antenne kiezen</option>
-        <option value="txant">TX-antenne kiezen</option>
-        <option value="nb">NB aan/uit</option>
-        <option value="nr">NR aan/uit</option>
-        <option value="anf">ANF aan/uit</option>
-        <option value="apf">APF aan/uit (CW)</option>
-        <option value="wnb">WNB aan/uit</option>
-        <option value="squelch">Squelch aan/uit</option>
-        <option value="agc">AGC-stand kiezen</option>
-        <option value="rit">RIT aan/uit</option>
-        <option value="xit">XIT aan/uit</option>
-        <option value="ritwis">RIT/XIT wissen</option>
-        <option value="lock">Lock aan/uit</option>
-      </optgroup>
-      <optgroup label="Radio">
-        <option value="profiel">Profiel laden</option>
-        <option value="mon">MON aan/uit</option>
-        <option value="proc">PROC aan/uit</option>
-        <option value="vox">VOX aan/uit</option>
-        <option value="breakin">CW break-in aan/uit</option>
-        <option value="pgxl">PGXL operate/standby</option>
-      </optgroup>
-    </select></div>
+    <select id="functie"></select></div>
   <div class="rij" id="slicerij"><label for="slice">Slice</label>
     <select id="slice"><option>A</option><option>B</option><option>C</option><option>D</option></select></div>
   <div class="rij" id="khzrij"><label for="khz">Frequentie (kHz)</label>
@@ -61,10 +38,53 @@
     <select id="ptype"><option value="global">Global</option><option value="tx">TX</option><option value="mic">Mic</option></select></div>
   <div class="rij" id="profielrij"><label for="profiel">Profiel</label>
     <input id="profiel" type="text" list="profielen" placeholder="bijv. AM"><datalist id="profielen"></datalist></div>
+  <div class="rij" id="slice2rij"><label for="slice2">Andere slice</label>
+    <select id="slice2"><option value="B">B</option><option value="A">A</option><option value="C">C</option><option value="D">D</option></select></div>
+  <div class="rij" id="bandrij"><label for="band">Band</label>
+    <select id="band"><option value="160">160 m</option><option value="80">80 m</option><option value="60">60 m</option><option value="40">40 m</option><option value="30">30 m</option><option value="20">20 m</option><option value="17">17 m</option><option value="15">15 m</option><option value="12">12 m</option><option value="10">10 m</option><option value="6">6 m</option><option value="630">630 m</option><option value="2200">2200 m</option></select></div>
+  <div class="rij" id="actierij"><label for="actie">Drukken doet</label>
+    <select id="actie"><option value="op">Omhoog</option><option value="neer">Omlaag</option><option value="vast">Vaste waarde zetten</option><option value="toon">Alleen tonen</option></select></div>
+  <div class="rij" id="waarderij"><label for="waarde">Waarde</label>
+    <input id="waarde" type="text"></div>
+  <div class="rij" id="kanaalrij"><label for="kanaal">DAX-kanaal</label>
+    <select id="kanaal"><option value="0">Uit</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select></div>
+  <div class="rij" id="secrij"><label for="sec">Stop na (s)</label>
+    <input id="sec" type="number" min="1" max="300"></div>
+  <div class="rij" id="tekstrij"><label for="tekst">CW-tekst</label>
+    <input id="tekst" type="text" placeholder="CQ TEST PA1T"></div>
+  <div class="rij" id="macrorij"><label for="macro">CWX-macro</label>
+    <select id="macro"><option value="1">F1</option><option value="2">F2</option><option value="3">F3</option><option value="4">F4</option><option value="5">F5</option><option value="6">F6</option><option value="7">F7</option><option value="8">F8</option><option value="9">F9</option><option value="10">F10</option><option value="11">F11</option><option value="12">F12</option></select></div>
+  <div class="rij" id="procrij"><label for="proc">PROC-stand</label>
+    <select id="proc"><option value="0">NOR</option><option value="1">DX</option><option value="2">DX+</option></select></div>
+  <div class="rij" id="micinrij"><label for="micin">Mic-ingang</label>
+    <select id="micin"><option value="MIC">MIC</option><option value="BAL">BAL</option><option value="LINE">LINE</option><option value="ACC">ACC</option><option value="PC">PC</option></select></div>
+  <div class="rij" id="keyerrij"><label for="keyer">Iambic-mode</label>
+    <select id="keyer"><option value="a">A</option><option value="b">B</option></select></div>
+  <div class="rij" id="tunemoderij"><label for="tunemode">Tunesignaal</label>
+    <select id="tunemode"><option value="single_tone">1 toon</option><option value="two_tone">2 tonen</option></select></div>
+  <div class="rij" id="smoderij"><label for="smode">Voor</label>
+    <select id="smode"><option value="voice">Fonie</option><option value="cw">CW</option><option value="digital">Digitaal</option></select></div>
+  <div class="rij" id="sniveaurij"><label for="sniveau">Scherpte</label>
+    <select id="sniveau"><option value="0">0 (weinig vertraging)</option><option value="1">1</option><option value="2">2</option><option value="3">3 (scherp)</option><option value="auto">Automatisch</option></select></div>
+  <div class="rij" id="geheugenrij"><label for="geheugen">Geheugen</label>
+    <select id="geheugen"></select></div>
+  <div class="rij" id="terugrij"><label for="terug">Nogmaals drukken</label>
+    <select id="terug"><option value="">blijft op deze antenne</option><option value="ANT1">terug naar ANT1</option><option value="ANT2">terug naar ANT2</option></select></div>
+  <p class="uitleg let" id="hint"></p>
   <div class="rij"><label for="flex">FlexRadio</label>
     <input id="flex" type="text" placeholder="192.168.178.210"></div>
-  <p class="uitleg">RX/TX-antenne: de knop wordt grijs als de Flex die poort niet aanbiedt.<br>Het adres van de Flex geldt voor alle Flex-knoppen.<br>
-    De plugin zendt nooit zelf: hij kiest alleen instellingen van een slice.</p>
+  <div class="rij"><label>Zendknoppen</label><input id="zenden" type="checkbox"><label class="naast" for="zenden" style="text-align:left;width:auto">toestaan (functies met ⚡)</label></div>
+  <p class="uitleg">Het adres van de Flex en 'Zendknoppen toestaan' gelden voor alle Flex-knoppen.<br>
+    MOX en TUNE stoppen vanzelf na de ingestelde tijd.</p>
+  <div class="kop">Kleuren</div>
+  <div class="rij"><label for="kAan">Aan / gekozen</label>
+    <input id="kAan" type="color" class="kleur"><button id="kAanW" class="klein" title="Standaardkleur">&#8634;</button></div>
+  <div class="rij"><label for="kUit">Uit</label>
+    <input id="kUit" type="color" class="kleur"><button id="kUitW" class="klein" title="Standaardkleur">&#8634;</button></div>
+  <div class="rij"><label></label><button id="kAlle">Voor alle knoppen gebruiken</button></div>
+  <div class="rij"><label></label><button id="kStd">Alle knoppen standaard</button></div>
+  <p class="uitleg" id="kUitleg"></p>
+<script src="functielijst.js"></script>
 <script>
 let ws, uuid, inst = {}, globaal = {}, lijsten = {};
 const $ = id => document.getElementById(id);
@@ -79,54 +99,121 @@ function connectElgatoStreamDeckSocket(port, inUUID, registerEvent, info, action
     };
     ws.onmessage = e => {
         const m = JSON.parse(e.data);
-        if (m.event === "didReceiveGlobalSettings") { globaal = (m.payload && m.payload.settings) || {}; $("flex").value = globaal.flex || ""; }
+        if (m.event === "didReceiveGlobalSettings") { globaal = (m.payload && m.payload.settings) || {}; $("flex").value = globaal.flex || ""; $("zenden").checked = globaal.zenden === true; zicht(); kToon(); }
         if (m.event === "didReceiveSettings") { inst = (m.payload && m.payload.settings) || {}; toon(); }
-        if (m.event === "sendToPropertyInspector" && m.payload && m.payload.profielen) { lijsten = m.payload.profielen; vulLijst(); }
+        if (m.event === "sendToPropertyInspector" && m.payload && m.payload.profielen) { lijsten = m.payload.profielen; vulLijst(); vulGeheugens(m.payload.geheugens || []); }
     };
 }
-const RADIO = ["profiel", "mon", "proc", "vox", "breakin", "pgxl"];
-function toonRij(id, ja) { $(id).style.display = ja ? "" : "none"; }
+// functie -> velden, en de keuzelijst per onderwerp op alfabet
+const VELD = {}, sorteer = (a, b) => a.localeCompare(b, "nl", { sensitivity: "base", numeric: true });
+for (const groep of Object.keys(FUNCTIES).sort(sorteer)) {
+    const g = document.createElement("optgroup"); g.label = groep;
+    for (const [f, naam, velden] of FUNCTIES[groep].slice().sort((a, b) => sorteer(a[1], b[1]))) {
+        VELD[f] = velden.split(" "); g.append(new Option(naam, f));
+    }
+    $("functie").append(g);
+}
+const LETTER = { s: ["slice"], 2: ["slice2"], a: ["actie", "waarde"], w: ["waarde"], r: ["actie"] };
+const RIJEN = ["slice", "slice2", "khz", "naam", "mode", "ant", "agc", "ptype", "profiel", "band", "actie", "waarde", "kanaal", "sec", "tekst", "macro",
+    "proc", "micin", "keyer", "tunemode", "smode", "sniveau", "geheugen", "terug"];
+const STD = { functie: "freq", slice: "A", slice2: "B", agc: "fast", ant: "ANT1", ptype: "global", band: "20", actie: "op", kanaal: "1", macro: "1",
+    proc: "0", micin: "MIC", keyer: "b", tunemode: "single_tone", smode: "cw", sniveau: "2" };
+const HINT = {
+    sluit: "Houd de knop 0,8 s vast om de slice te sluiten.", nieuwslice: "Opent een tweede slice op het panadapter van de actieve slice. Nogmaals drukken sluit hem weer. Er komt nooit meer dan één extra slice per band.", profielop: "Houd de knop 0,8 s vast. Een bestaand profiel met deze naam wordt overschreven.",
+    geheugenop: "Houd de knop 0,8 s vast om de actieve slice als geheugen op te slaan.",
+    split: "Opent een extra slice voor zenden. Waarde = verschuiving in kHz (leeg: CW 1, anders 5). Nogmaals drukken zet split uit.",
+    rxant: "Let op: slices op hetzelfde panadapter gaan mee naar deze antenne.",
+    band: "De radio zet de laatste instellingen van die band terug. Slices op hetzelfde panadapter gaan mee.",
+    cwtekst: "Werkt alleen als de zendslice in CW staat.", cwmacro: "Werkt alleen als de zendslice in CW staat. Je maakt de macro's in SmartSDR (CWX)." };
+const ZEND = ["mox", "tune", "atu", "cwtekst", "cwmacro"];
+function toonRij(id, ja) { $(id + "rij").style.display = ja ? "" : "none"; }
 function vulLijst() {
     const l = lijsten[$("ptype").value] || [];
-    $("profielen").innerHTML = l.map(n => "<option value=\"" + n.replace(/"/g, "&quot;") + "\">").join("");
+    $("profielen").innerHTML = "";
+    l.forEach(n => $("profielen").append(new Option(n, n)));
+}
+function vulGeheugens(lijst) {
+    const nu = inst.geheugen || "";
+    $("geheugen").innerHTML = "";
+    $("geheugen").append(new Option("(kies)", ""));
+    lijst.slice().sort((a, b) => sorteer(a.naam, b.naam)).forEach(g => $("geheugen").append(new Option(g.naam + " (" + g.i + ")", g.i)));
+    if (nu && !lijst.some(g => g.i === nu)) $("geheugen").append(new Option("Geheugen " + nu, nu));
+    $("geheugen").value = nu;
 }
 function zicht() {
-    const f = $("functie").value;
-    toonRij("slicerij", RADIO.indexOf(f) === -1);
-    toonRij("moderij", f === "mode" || f === "afstemmen");
-    toonRij("khzrij", f === "afstemmen");
-    toonRij("naamrij", f === "afstemmen" || f === "rxant" || f === "txant");
-    toonRij("antrij", f === "rxant" || f === "txant");
-    $("naam").placeholder = f === "afstemmen" ? "bijv. Buitenpost" : "bijv. Beverage";
-    toonRij("agcrij", f === "agc");
-    toonRij("ptyperij", f === "profiel");
-    toonRij("profielrij", f === "profiel");
+    const f = $("functie").value, zien = new Set();
+    (VELD[f] || []).forEach(v => (LETTER[v] || [v]).forEach(x => zien.add(x)));
+    const actie = $("actie").value, metActie = (VELD[f] || []).includes("a");
+    if (metActie && actie === "toon") zien.delete("waarde");
+    RIJEN.forEach(id => toonRij(id, zien.has(id)));
+    const vast = [...$("actie").options].filter(o => o.value === "vast" || o.value === "toon");
+    vast.forEach(o => o.hidden = !metActie);
+    $("waarde").previousElementSibling.textContent = f === "split" ? "Verschuiving (kHz)" : f === "filter" ? "Breedte (Hz)" : f === "stapop" ? "Stap (Hz)"
+        : actie === "vast" ? "Waarde" : f === "stap" ? "Waarde (Hz)" : "Stapgrootte";
+    if (f === "stap" && actie !== "vast") toonRij("waarde", false);
+    $("waarde").placeholder = f === "filter" ? "500" : f === "split" ? "automatisch" : f === "stapop" ? "afstemstap van de slice" : actie === "vast" ? "bijv. 50" : "standaard";
+    $("sec").placeholder = f === "tune" ? "10" : "60"; $("sec").max = f === "tune" ? 60 : 300;
+    $("naam").placeholder = f === "afstemmen" ? "bijv. Buitenpost" : f === "rxant" || f === "txant" ? "bijv. Beverage" : "optioneel";
+    $("hint").textContent = ZEND.includes(f) && !globaal.zenden ? "Zet eerst 'Zendknoppen toestaan' aan, anders doet deze knop niets. " + (HINT[f] || "") : HINT[f] || "";
     vulLijst();
 }
+const KEUZE = ["functie"].concat(RIJEN);
 function toon() {
-    $("functie").value = inst.functie || "freq";
-    $("slice").value = inst.slice || "A";
+    KEUZE.forEach(id => { if (id !== "mode" && id !== "geheugen") $(id).value = inst[id] !== undefined ? inst[id] : STD[id] || ""; });
     $("mode").value = inst.mode !== undefined ? inst.mode : (inst.functie === "afstemmen" ? "" : "CW");
-    $("khz").value = inst.khz || "";
-    $("naam").value = inst.naam || "";
-    $("agc").value = inst.agc || "fast";
-    $("ant").value = inst.ant || "ANT1";
-    $("ptype").value = inst.ptype || "global";
-    $("profiel").value = inst.profiel || "";
+    if (![...$("geheugen").options].some(o => o.value === (inst.geheugen || ""))) $("geheugen").append(new Option(inst.geheugen ? "Geheugen " + inst.geheugen : "(kies)", inst.geheugen || ""));
+    $("geheugen").value = inst.geheugen || "";
     zicht();
+    kToon();
 }
-function bewaar() {
-    ["functie", "slice", "mode", "agc", "ptype", "ant"].forEach(id => inst[id] = $(id).value);
-    ["khz", "naam", "profiel"].forEach(id => inst[id] = $(id).value.trim());
+function bewaar(e) {
+    const f = $("functie").value;
+    // andere functie: waarde en actie horen bij de vorige functie
+    if (e && e.target.id === "functie") { $("waarde").value = ""; $("actie").value = "op"; $("sec").value = ""; }
+    if (f === "stapop" && ["vast", "toon"].includes($("actie").value)) $("actie").value = "op";
+    KEUZE.forEach(id => inst[id] = $(id).value.trim());
     zicht();
     ws.send(JSON.stringify({ event: "setSettings", context: uuid, payload: inst }));
 }
-["functie", "slice", "mode", "khz", "naam", "agc", "ptype", "profiel", "ant"].forEach(id => $(id).addEventListener("change", bewaar));
+KEUZE.forEach(id => $(id).addEventListener("change", bewaar));
+$("zenden").addEventListener("change", () => {
+    globaal.zenden = $("zenden").checked;
+    ws.send(JSON.stringify({ event: "setGlobalSettings", context: uuid, payload: globaal }));
+    ws.send(JSON.stringify({ event: "sendToPlugin", action: "com.pa1m.station.flex", context: uuid, payload: { zenden: globaal.zenden } }));
+    zicht();
+});
 $("flex").addEventListener("change", () => {
     globaal.flex = $("flex").value.trim();
     ws.send(JSON.stringify({ event: "setGlobalSettings", context: uuid, payload: globaal }));
     ws.send(JSON.stringify({ event: "sendToPlugin", action: "com.pa1m.station.flex", context: uuid, payload: { flex: globaal.flex } }));
 });
+
+// ---- eigen kleuren (per knop; of voor alle knoppen via de globale instellingen) ----
+const KL = { kleurAan: { id: "kAan", std: "#2e9d4a" }, kleurUit: { id: "kUit", std: "#3a3a3a" } };
+function kToon() {
+    const i = inst, uitleg = [];
+    for (const k of Object.keys(KL)) {
+        const eigen = i[k], alle = globaal[k];
+        $(KL[k].id).value = eigen || alle || KL[k].std;
+        uitleg.push((k === "kleurAan" ? "Aan" : "Uit") + ": " + (eigen ? "eigen kleur van deze knop" : alle ? "kleur voor alle knoppen" : "standaard"));
+    }
+    $("kUitleg").innerHTML = uitleg.join("<br>") + "<br>Rood (bezet, mute, lock, zenden) en donker (niet beschikbaar) blijven zoals ze zijn.";
+}
+function kZetKnop() { ws.send(JSON.stringify({ event: "setSettings", context: uuid, payload: inst })); kToon(); }
+function kZetAlle() {
+    ws.send(JSON.stringify({ event: "setGlobalSettings", context: uuid, payload: globaal }));
+    ws.send(JSON.stringify({ event: "sendToPlugin", action: "com.pa1m.station.flex", context: uuid,
+        payload: { kleuren: { kleurAan: globaal.kleurAan || "", kleurUit: globaal.kleurUit || "" } } }));
+}
+for (const k of Object.keys(KL)) {
+    $(KL[k].id).addEventListener("input", () => { inst[k] = $(KL[k].id).value; kZetKnop(); });
+    $(KL[k].id + "W").addEventListener("click", () => { delete inst[k]; kZetKnop(); });
+}
+$("kAlle").addEventListener("click", () => {
+    for (const k of Object.keys(KL)) { globaal[k] = $(KL[k].id).value; delete inst[k]; }
+    kZetAlle(); kZetKnop();
+});
+$("kStd").addEventListener("click", () => { for (const k of Object.keys(KL)) delete globaal[k]; kZetAlle(); kToon(); });
 </script>
 </body>
 </html>

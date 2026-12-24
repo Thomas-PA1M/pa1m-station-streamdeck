@@ -1,10 +1,13 @@
 # PA1M Station - Stream Deck-plugin
 
-Broncode van de plugin "PA1M Station" (versie 1.5.1).
+Broncode van de plugin "PA1M Station" (versie 1.7.1).
 
 ## Inhoud
 - `src/plugin.js`  hoofdprogramma: verbinding met de Stream Deck, Antenna Manager-knoppen, tekenen
 - `src/flex.js`    verbinding met de FlexRadio (TCP 4992) en de Flex-knoppen
+- `src/functies.js` functies van 1.7 (niveaus, band, filter, zenden, ...)
+- `com.pa1m.station.sdPlugin/functielijst.js` keuzelijst per onderwerp
+- `test17.mjs` test van alle functies met een nagebootste Flex
 - `com.pa1m.station.sdPlugin/`  de plugin zelf: manifest, instellingenschermen (pi.html, pi_flex.html), pictogrammen
 - `harness.mjs`, `harness2.mjs`, `fakeflex.mjs`  tests met een nagebootste Stream Deck en Flex
 
